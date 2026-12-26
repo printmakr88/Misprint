@@ -4,7 +4,7 @@
 <meta name="claude:search" content="An image tool that turns full-colour photos into crisp, gritty photocopier prints. Two tools share the page: Toner, with copier grain and dithering, and Halftone, with round dots sized by tone. Drop in photos, pick a look, bend the tone curve, adjust, and save print-size PNGs with optional transparent paper. Strictly black and white, laid out like the control deck of an early copier or risograph: a glass with rulers, a readout, lamp keys, exposure levers and a round start button. Also called a photocopy, Xerox, bitmap, threshold or halftone effect generator.">
 <meta name="description" content="Turn photos into black-and-white copier toner and halftone prints, right in your browser. Your photos never leave your device.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fff' d='M0 0h32v32H0z'/%3E%3Ccircle cx='8' cy='8' r='3'/%3E%3Ccircle cx='23' cy='8' r='5'/%3E%3Ccircle cx='8' cy='23' r='5'/%3E%3Ccircle cx='23' cy='23' r='8'/%3E%3C/svg%3E">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+20&display=swap">
 <style>
 /* The control deck of an early office duplicator, in one-bit black and white. */
@@ -101,29 +101,29 @@ select{appearance:none;-webkit-appearance:none;width:100%;height:44px;padding:0 
 /* Phones: photo on top and always in view, one group of controls at a time below it. */
 @media(max-width:760px){
 html,body{height:100dvh;overscroll-behavior:none}
-body{padding:0;gap:0;background:var(--w);grid-template:"tool tool tool add" auto "glass glass glass glass" minmax(0,1fr) "film film film film" auto "lcd cmp fit full" auto "tabs tabs tabs tabs" auto "ctl ctl ctl ctl" clamp(180px,34dvh,340px) "out out out out" auto / minmax(0,1fr) auto auto auto}
+body{padding:max(4px,env(safe-area-inset-top)) env(safe-area-inset-right) 0 env(safe-area-inset-left);gap:0;background:var(--w);grid-template:"tool tool tool add" auto "glass glass glass glass" minmax(0,1fr) "film film film film" auto "lcd cmp fit full" auto "tabs tabs tabs tabs" auto "ctl ctl ctl ctl" clamp(180px,34dvh,340px) "out out out out" auto / minmax(0,1fr) auto auto auto}
 body.shut{grid-template-rows:auto minmax(0,1fr) auto auto auto 0 auto}body.shut #ctl{visibility:hidden;padding:0;border:0}
 main,aside,.bar{display:contents}.bar h1,.vent,#zi,#zo{display:none}
-#tool{grid-area:tool;padding:8px 0 8px 10px;gap:7px}#tool button{min-height:46px;font-size:21px;padding:0 6px}#tool button::before{display:none}#tool button svg{width:24px;height:24px}#tool button:active{min-height:42px}
-#add{grid-area:add;margin:8px 10px 8px 7px;min-height:46px;padding:0 10px;font-size:0;gap:0}#add:active{margin-top:12px}#add::after{content:"Add";font-size:20px;margin-left:7px}
-.glass{grid-area:glass;margin:0 10px;padding:0;background:var(--w)}.glass::before{display:none}
-.bar.foot{display:none}body.many .bar.foot{display:flex;grid-area:glass;align-self:end;z-index:1;padding:0 16px 6px;background:none;pointer-events:none}#film{padding:4px;border:0}#film>*{pointer-events:auto}#film button{width:42px;height:42px;padding:0}
-#lcd{grid-area:lcd;margin:7px 6px 7px 10px;padding:3px 10px;min-height:44px;gap:0;align-content:center;box-shadow:none}
+#tool{grid-area:tool;padding:8px 0 8px 14px;gap:7px}#tool button:first-child{border-top-left-radius:24px}#tool button{min-height:46px;font-size:21px;padding:0 6px}#tool button::before{display:none}#tool button svg{width:24px;height:24px}#tool button:active{min-height:42px}
+#add{grid-area:add;border-top-right-radius:24px;margin:8px 14px 8px 7px;min-height:46px;padding:0 10px;font-size:0;gap:0}#add:active{margin-top:12px}#add::after{content:"Add";font-size:20px;margin-left:7px}
+.glass{grid-area:glass;margin:0 14px;padding:0;background:var(--w)}.glass::before{display:none}
+.bar.foot{display:none}body.many .bar.foot{display:flex;grid-area:glass;align-self:end;z-index:1;padding:0 20px 6px;background:none;pointer-events:none}#film{padding:4px;border:0}#film>*{pointer-events:auto}#film button{width:42px;height:42px;padding:0}
+#lcd{grid-area:lcd;margin:7px 6px 7px 14px;padding:3px 10px;min-height:44px;gap:0;align-content:center;box-shadow:none}
 #info,#msg{font-size:17px;line-height:18px;max-height:36px;min-height:0;overflow:hidden}#info::first-line{font-size:17px}#msg:empty{display:none}#lcd:has(#msg:not(:empty)) #info{display:none}#prog{height:10px}
-#cmp{grid-area:cmp}#fit{grid-area:fit}#full{grid-area:full}#cmp,#fit,#full{margin:7px 5px 7px 0;min-height:44px;padding:0 9px;font-size:18px}#full{margin-right:10px}#cmp:active,#fit:active,#full:active{margin-top:11px;min-height:40px}#cmp::before,#fit::before,#full::before{display:none}
+#cmp{grid-area:cmp}#fit{grid-area:fit}#full{grid-area:full}#cmp,#fit,#full{margin:7px 5px 7px 0;min-height:44px;padding:0 9px;font-size:18px}#full{margin-right:14px}#cmp:active,#fit:active,#full:active{margin-top:11px;min-height:40px}#cmp::before,#fit::before,#full::before{display:none}
 #ctl{grid-area:ctl;padding:12px 14px 18px;border-block:2px solid var(--k);overscroll-behavior:contain;-webkit-overflow-scrolling:touch}#ctl>h2,#ctl>.off{display:none!important}
 #ctl>:not(.off){margin-top:0}#ctl .row{margin-top:0;padding-bottom:4px}#ctl .seg{margin:4px 0 12px}body:not(.shut):has([data-tab=Curve][aria-pressed=true]){grid-template-rows:auto minmax(0,1fr) auto auto auto 296px auto}#cg{height:158px}.cv{margin-bottom:0}
-#out{grid-area:out;padding:7px 14px max(8px,env(safe-area-inset-bottom));grid-template-columns:minmax(0,1fr) auto auto;gap:8px}#out label span{display:none}
+#out{grid-area:out;padding:8px 20px max(16px,calc(env(safe-area-inset-bottom) + 4px));grid-template-columns:minmax(0,1fr) auto auto;gap:8px}#out label span{display:none}
 #save{grid-column:auto;grid-row:auto;width:auto;height:46px;min-height:46px;flex-direction:row;gap:8px;padding:0 14px;margin:0;border-radius:23px;border-width:2px;box-shadow:none;font-size:20px;white-space:nowrap}#save:active{margin:0}
-#undo2{display:inline-flex}#undo2,#all{padding:0 10px}#save span{display:none}
+#out select{border-radius:23px;height:46px;padding:0 26px 0 15px}#info{white-space:pre!important}#undo2{display:inline-flex}#undo2,#all{padding:0 10px}#save span{display:none}
 body.many #out{grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px}body.many #undo2{display:none}body.many #out{grid-template-columns:minmax(0,1fr) auto auto}#all{grid-column:auto;order:1;min-height:44px;font-size:0}#all::after{content:"Save all";font-size:18px}#save{order:2}}
 /* Phones on their side, and other very short windows */
 @media(min-width:761px) and (max-height:600px){
-body{padding:0;gap:0;grid-template-columns:minmax(0,1fr) 350px}main,aside{border-radius:0}main{border-right:4px solid var(--k)}aside{grid-template-rows:auto auto minmax(0,1fr) auto}
+body{background:var(--w);padding:env(safe-area-inset-top) max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left));gap:0;grid-template-columns:minmax(0,1fr) 350px}main{padding-bottom:max(6px,env(safe-area-inset-bottom))}#out select{border-radius:22px;padding:0 26px 0 14px}#save span,#zi,#zo{display:none}.bar button{white-space:nowrap}main,aside{border-radius:0}main{border-right:4px solid var(--k)}aside{grid-template-rows:auto auto minmax(0,1fr) auto}
 .bar{padding:6px 10px;gap:6px;flex-wrap:nowrap}.vent,.bar h1,.bar button::before{display:none}.glass{margin:0 10px 8px;padding:0;background:var(--w)}.glass::before{display:none}.bar.foot{display:none}body.many .bar.foot{display:flex;padding-top:0}
 #lcd{display:none}#tool{padding:6px 10px}#tool button{min-height:44px;font-size:20px}#tool button svg{width:22px;height:22px}#tool button:active{min-height:40px}
 #ctl{padding:10px 12px}#ctl>h2,#ctl>.off{display:none!important}#ctl>:not(.off){margin-top:0}#cg{height:130px}
-#out{padding:6px 10px;grid-template-columns:minmax(0,1fr) auto auto;gap:8px}#out label span{display:none}#save{grid-column:auto;grid-row:auto;width:auto;height:44px;min-height:44px;flex-direction:row;gap:8px;padding:0 14px;margin:0;border-radius:22px;border-width:2px;box-shadow:none;font-size:20px}#save:active{margin:0}#undo2{display:inline-flex}#all{grid-column:1/-1}}
+#out{padding:6px 14px max(12px,env(safe-area-inset-bottom));grid-template-columns:minmax(0,1fr) auto auto;gap:8px}#out label span{display:none}#save{grid-column:auto;grid-row:auto;width:auto;height:44px;min-height:44px;flex-direction:row;gap:8px;padding:0 14px;margin:0;border-radius:22px;border-width:2px;box-shadow:none;font-size:20px}#save:active{margin:0}#undo2{display:inline-flex}#all{grid-column:1/-1}}
 @media(max-width:760px),(max-height:600px){
 #tabs{display:flex;overflow-x:auto;scrollbar-width:none;border-top:2px solid var(--k);background:var(--w)}#tabs::-webkit-scrollbar{display:none}
 #tabs button{flex:1 0 auto;min-height:44px;padding:0 13px;border:0;border-right:2px solid var(--k);border-radius:0;font-size:20px}#tabs button:last-child{border-right:0}#tabs button::before{display:none}#tabs button:active{margin:0;min-height:44px}
@@ -438,7 +438,7 @@ async function paint(it){const r=$('stage').getBoundingClientRect(),d=dpr(),w=Ma
  if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h}cv.style.width=w/d+'px';cv.style.height=h/d+'px';cx.clearRect(0,0,w,h);{const t=2*d;cx.fillStyle='#000';cx.fillRect(OX-t,OY-t,W*Z+t*2.5,H*Z+t*2.5);cx.clearRect(OX,OY,W*Z,H*Z)}
  if(cmp)cx.drawImage(it.big,OX,OY,W*Z,H*Z);else for(const [r,y,th] of tiles)cx.putImageData(new ImageData(r,vw,th),a,b+y);
  $('fit').setAttribute('aria-pressed',fit);$('full').setAttribute('aria-pressed',Math.abs(z-1)<.001);
- $('info').textContent=`${it.sample?'Add, drop or paste':it.name.slice(0,26)}\n${W} × ${H} px, ${Math.round(z*100)}%${(p.mode=='half'?(300/p.lpi)*K*z<9:p.style!='grain'&&p.grain*z<1)?'\nZoom in for true dots':''}`;$('info').style.whiteSpace='pre-line';shown++}
+ $('info').textContent=`${it.sample?(small.matches?'Add a photo':'Add, drop or paste'):it.name.slice(0,26)}\n${W} × ${H} px, ${Math.round(z*100)}%${(p.mode=='half'?(300/p.lpi)*K*z<9:p.style!='grain'&&p.grain*z<1)?'\nZoom in for true dots':''}`;$('info').style.whiteSpace='pre-line';shown++}
 function zoom(k,mx,my){const d=dpr();mx=mx===undefined?cv.width/2:mx*d;my=my===undefined?cv.height/2:my*d;const n=Math.max(.02,Math.min(12,z*k));ox=mx-(mx-ox)*n/z;oy=my-(my-oy)*n/z;z=n;fit=false;dirty(0)}
 const stg=$('stage'),pts=new Map;
 stg.addEventListener('wheel',e=>{e.preventDefault();const r=stg.getBoundingClientRect();zoom(Math.exp(-e.deltaY*(e.deltaMode?.05:.0018)),e.clientX-r.left,e.clientY-r.top)},{passive:false});
