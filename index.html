@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Misprint</title>
-<meta name="claude:search" content="An image tool that turns photos into gritty prints, in color or in strict black and white, with one switch between the two. Photos become copier toner, dither or halftone dots; in color they are split into ink plates: cyan, magenta, yellow and black, or two spot inks. Pick inks and paper, slip plates out of register, bend the tone curve and save print-size PNGs. Laid out like the control deck of an early copier. Also called a photocopy, Xerox, CMYK halftone, risograph or duotone effect generator.">
+<meta name="claude:search" content="An image tool that turns photos into gritty prints, in full color, two inks or one ink, strict black and white included. Photos become copier toner, dither or halftone dots; in color they are split into ink plates: cyan, magenta, yellow and black, or two spot inks. Pick inks and paper, slip plates out of register, bend the tone curve and save print-size PNGs. Laid out like the control deck of an early copier. Also called a photocopy, Xerox, CMYK halftone, risograph or duotone effect generator.">
 <meta name="description" content="Turn photos into color or black-and-white copier toner, riso and halftone prints, right in your browser. Your photos never leave your device.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fff' d='M0 0h32v32H0z'/%3E%3Ccircle cx='8' cy='8' r='3'/%3E%3Ccircle cx='23' cy='8' r='5'/%3E%3Ccircle cx='8' cy='23' r='5'/%3E%3Ccircle cx='23' cy='23' r='8'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -63,7 +63,6 @@ aside{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;height:100%}
 #prog{height:14px;border:2px solid var(--w)}#prog i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--c) 0 8px,var(--k) 8px 10px,var(--m) 10px 18px,var(--k) 18px 20px,var(--y) 20px 28px,var(--k) 28px 30px)}
 #tool{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:12px 16px}
 #tool button{min-height:64px;font-size:25px;padding:0 8px}#tool button:active{min-height:60px}
-#tool [data-hue]{min-height:44px;font-size:20px;white-space:nowrap}#tool [data-hue]:active{min-height:40px}
 /* black and white: the deck loses its colour too */
 body.bw{--c:#000;--m:#000;--y:#fff}body.bw #film canvas{filter:grayscale(1)}body.bw #prog i{background:repeating-linear-gradient(90deg,var(--w) 0 8px,var(--k) 8px 10px)}
 #ctl{overflow-y:auto;padding:12px 16px 24px;border-block:2px solid var(--k)}
@@ -103,7 +102,6 @@ select{appearance:none;-webkit-appearance:none;width:100%;height:44px;padding:0 
 #save:active{background:var(--w);color:var(--k);margin:9px}
 #all{grid-column:1;padding:0 6px}#all:active{margin-top:4px}
 @media(max-width:980px) and (min-width:761px){body{grid-template-columns:minmax(0,1fr) 322px}.vent{display:none}.bar h1{flex:1 0 100%}}
-@media(min-width:761px) and (max-height:600px){#tool{grid-template-columns:repeat(4,auto);gap:6px}#tool button{padding:0 6px;font-size:18px}#tool button::before,#tool button svg{display:none}}
 #tabs,#undo2{display:none}#save b{font-weight:400}
 /* Phones: photo on top and always in view, one group of controls at a time below it. */
 @media(max-width:760px){
@@ -138,7 +136,7 @@ input[type=range]{touch-action:pan-y;height:40px;background-position:0 15px,0 10
 @media(max-width:760px){#tabs{grid-area:tabs}}
 /* Phones: the photo gets every pixel it can. Tools share one row; view keys and messages float over the glass. */
 @media(max-width:760px){
-#tool{grid-template-columns:repeat(4,auto);gap:4px;padding:6px 0 6px 8px}#tool button,#tool [data-hue]{padding:0 4px;font-size:18px;min-height:44px}#tool button svg{display:none}#tool button:active{min-height:40px}#tool [data-hue=bw]{margin-left:4px}
+#tool{gap:6px;padding:6px 0 6px 8px}#tool button{min-height:44px;font-size:20px}
 #add{margin:6px 8px 6px 8px;padding:0 9px;min-height:44px}#add:active{margin-top:10px;min-height:40px}#add::after{font-size:18px;margin-left:6px}
 .glass{margin:0;border-width:2px 0 0;border-radius:0}#tabs{border-top-width:2px}
 #cmp,#fit,#full{grid-area:glass;align-self:end;justify-self:end;z-index:2;width:74px;min-height:44px;padding:0 4px}#full{margin:0 8px 8px 0}#fit{margin:0 8px 8px 0}#cmp{margin:0 8px 56px 0}#fit[aria-pressed=true],#fit:not([aria-pressed=true])~#full{display:none}
@@ -148,7 +146,7 @@ body.many .bar.foot{margin-right:82px;padding:0 0 6px 4px}
 #out{padding-top:6px;padding-bottom:max(10px,calc(env(safe-area-inset-bottom) + 2px))}}
 @media(max-width:375px){#add::after{content:none}#add{padding:0 12px}}
 </style>
-<aside><div id="lcd"><div id="info">Warming up</div><div id="prog" hidden><i></i></div><div id="msg" role="status"></div></div><div id="tool" role="group" aria-label="Tool"><button data-tool="grit"><i data-i="toner"></i>Toner</button><button data-tool="half"><i data-i="dots"></i>Halftone</button><button data-hue="bw" aria-label="Black and white">B &amp; W</button><button data-hue="color">Color</button></div><div id="tabs" role="group" aria-label="Controls"></div><div id="ctl"></div>
+<aside><div id="lcd"><div id="info">Warming up</div><div id="prog" hidden><i></i></div><div id="msg" role="status"></div></div><div id="tool" role="group" aria-label="Tool"><button data-tool="grit"><i data-i="toner"></i>Toner</button><button data-tool="half"><i data-i="dots"></i>Halftone</button></div><div id="tabs" role="group" aria-label="Controls"></div><div id="ctl"></div>
  <div id="out"><label><span>Print size</span><select id="size"><option value="0">Photo’s own size</option><option value="2400">2400 px, 8 in</option><option value="3600">3600 px, 12 in</option><option value="5400">5400 px, 18 in</option><option value="7200">7200 px, 24 in</option><option value="10800">10800 px, 36 in</option></select></label>
  <button id="undo2">Undo</button><button id="save"><i data-i="disk"></i><b>Save<span> PNG</span></b></button><button id="all" hidden>Save all as ZIP</button></div>
 </aside>
@@ -377,9 +375,8 @@ for(const m of['grit','half']){kept[m]=p.mode==m?p:fresh(kt[m]||first[m]);slots[
 for(const o of new Set([kept.half,p]))if(o.mode=='half'&&!store('cp-clean'))Object.assign(o,{nat:0,rnd:0,dirt:0,tint:0,dots:'black'});store('cp-clean',1);last=JSON.stringify(p);
 const hist={grit:[[],[]],half:[[],[]]};
 function tool(m){if(m==p.mode)return;kept[p.mode]={...p};p={...kept[m],...inks(),two:isBW(p)?false:kept[m].two};last=JSON.stringify(p);fit=true;sync();dirty(1);$('ctl').scrollTop=0}
-/* the ink choice carries across Toner and Halftone; Color brings back the inks you had */
-function hue(h){const bw=isBW(p);if((h=='bw')==bw)return;if(bw)Object.assign(p,{cmode:'full'},store('cp-hue')||{});else{store('cp-hue',Object.fromEntries(Object.keys(PLAIN).map(k=>[k,p[k]])));Object.assign(p,PLAIN)}commit();dirty(1)}
-$('tool').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;b.dataset.hue?hue(b.dataset.hue):tool(b.dataset.tool)};
+/* the ink choice carries across Toner and Halftone */
+$('tool').onclick=e=>{const b=e.target.closest('button');if(b&&!busy)tool(b.dataset.tool)};
 $('size').value=store('cp-size')??'3600';
 $('ctl').innerHTML='<h2>Presets</h2><div id="slots">'+[0,1,2].map(i=>`<div><button data-slot="${i}"><b>${i+1}</b><small></small></button><button data-put="${i}"></button></div>`).join('')+'</div><h2>Looks</h2><div id="looks">'+Object.keys(LOOKS).map(k=>`<button data-look="${k}">${k}</button>`).join('')+'<button id="shuffle">Shuffle print</button></div><div class="two three"><button id="undo">Undo</button><button id="redo">Redo</button><button id="reset">Reset</button></div>'+
 UI.map(([t,k,l,a,b,c,u,dep])=>{if(t=='k'||t=='w')dep=a;const at=dep?` data-dep="${dep}"`:'';return t=='w'?`<div id="${k}"${at} role="group" aria-label="${k=='sets'?'Ink sets':'Plates'}"></div>`:t=='v'?`<div id="curves"><svg id="cg" tabindex="0" role="application" aria-label="Tone curve. Arrow keys move the chosen point, N chooses the next one, Delete removes it."></svg><div class="ends"><span>Shadows</span><output id="cio"></output><span>Highlights</span></div><div class="cv"><button data-c="line">Straight</button><button data-c="punch">Punch</button><button data-c="lift">Lift darks</button><button data-c="deep">Deepen</button></div></div>`:t=='h'?`<h2${at}>${k}</h2>`:t=='n'?`<p class="note">${k}</p>`:t=='r'?`${k=='lpi'?'<div class="pair">':''}<div class="row"${at}><label for="${k}">${l}</label><output id="${k}-o" for="${k}"></output><input type="range" id="${k}" min="${a}" max="${b}" step="${c}" data-u="${u}"></div>${k=='angle'?'</div>':''}`:t=='s'?`<div class="seg"${at} role="group" aria-label="${l}">${Object.entries(a).map(([v,n])=>`<button data-k="${k}" data-v="${v}">${n}</button>`).join('')}</div>`:t=='c'?`<label class="ck"${at}><input type="checkbox" id="${k}">${l}</label>`:`<label class="col"${at}>${l}<input type="color" id="${k}"></label>`}).join('');
@@ -425,7 +422,7 @@ function sync(){for(const [t,k] of UI){if(t=='r'){$(k).value=p[k];$(k+'-o').text
  document.querySelectorAll('[data-look]').forEach(b=>b.setAttribute('aria-pressed',norm({...LOOKS[b.dataset.look],...inks()})==norm(p)));
  $('sets').innerHTML=SETS.map(([m,n,c],i)=>m!=p.cmode?'':`<button data-set="${i}" aria-pressed="${m==p.cmode&&SK[m].every((k,j)=>p[k]==c[j])}"><i>${c.map(x=>`<b style="background:${x}"></b>`).join('')}</i>${n}</button>`).join('');
  $('plates').innerHTML=['C','M','Y','K'].map((n,i)=>`<button data-plate="${i}" style="--i:${/^#[0-9a-f]{6}$/i.test(p[SK.full[i]])?p[SK.full[i]]:'#000'}" aria-pressed="${p.on[i]=='1'}" aria-label="${['Cyan','Magenta','Yellow','Black'][i]} plate">${n}</button>`).join('');
- document.body.classList.toggle('bw',isBW(p));document.querySelectorAll('[data-hue]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.hue=='bw')==isBW(p)));
+ document.body.classList.toggle('bw',isBW(p));
  const [undo,redo]=hist[p.mode];document.querySelectorAll('[data-tool]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tool==p.mode));document.querySelectorAll('[data-look]').forEach(b=>b.hidden=(LOOKS[b.dataset.look].mode||'grit')!=p.mode);store('cp-tools',{...kept,[p.mode]:p});document.querySelectorAll('[data-slot]').forEach(b=>{const i=+b.dataset.slot,o=slots[p.mode][i],q=b.nextElementSibling;b.disabled=!o;b.setAttribute('aria-pressed',!!o&&norm(o)==norm(p));
   b.querySelector('small').textContent=!o?'Empty':o.mode=='half'?`${o.lpi} lpi ${o.angle}°`:`${{grain:'Toner',diffusion:'Diffusion',atkinson:'Atkinson'}[o.style]} ${o.grain}`;b.setAttribute('aria-label',`Load preset ${i+1}`+(o?'':', empty'));
   q.textContent=!o?'Save':sure==i?'Sure?':'Replace';q.setAttribute('aria-label',`${o?'Replace':'Save to'} preset ${i+1}`)});drawCurve();document.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',JSON.stringify(CURVES[b.dataset.c])==JSON.stringify(p.curve)));$('undo').disabled=$('undo2').disabled=!undo.length;tabs();$('reset').disabled=norm(base())==norm(p);$('redo').disabled=!redo.length;for(const o of $('size').options)if(+o.value)o.textContent=`${o.value/300} in, ${o.value*Math.max(1,p.mode=='half'?Math.min(+p.smooth,Math.floor(21600/o.value)):1)} px`;store('cp-set',p)}
@@ -456,7 +453,9 @@ async function loadSrc(it){ // raster at working size into worker 0
  x.fillStyle='#fff';x.fillRect(0,0,w,h);x.imageSmoothingQuality='high';x.drawImage(b,0,0,w,h);b.close();
  const px=x.getImageData(0,0,w,h).data;await ask(pool[0],{op:'src',w,h,px,up:w/it.w},[px.buffer])}
 const own=it=>{let h=it.w*31+it.h;for(const c of it.name)h=Math.imul(h,31)+c.charCodeAt(0)|0;return{...p,seed:p.seed+h|0}};
-async function loadTone(q,it){const t=await ask(pool[0],{op:'tone',p:q});cvs.hist=t.hist;cvs.lv=t.lv;drawCurve();await Promise.all(pool.map(w=>ask(w,{op:'set',t})));const[W,H]=outSize(it),g=q.mode=='grit'&&q.style!='grain'?await ask(pool[0],{op:'dither',W,H,p:q}):null;await Promise.all(pool.map(w=>ask(w,{op:'setG',g})))}
+/* which kind of plates the workers hold; never paint with settings that need another kind */
+let toned='';const kind=o=>[o.cmode,o.mode,o.style].join();
+async function loadTone(q,it){const t=await ask(pool[0],{op:'tone',p:q});cvs.hist=t.hist;cvs.lv=t.lv;drawCurve();await Promise.all(pool.map(w=>ask(w,{op:'set',t})));const[W,H]=outSize(it),g=q.mode=='grit'&&q.style!='grain'?await ask(pool[0],{op:'dither',W,H,p:q}):null;await Promise.all(pool.map(w=>ask(w,{op:'setG',g})));toned=kind(q)}
 async function addFiles(fs){let bad=[];fs=[...fs];if(!fs.length)return;say('Reading photos');let first=null;
  for(const f of fs){try{const b=await createImageBitmap(f,{imageOrientation:'from-image'}),c=document.createElement('canvas'),s=Math.max(120/b.width,120/b.height);c.width=c.height=120;c.getContext('2d').drawImage(b,(120-b.width*s)/2,(120-b.height*s)/2,b.width*s,b.height*s);
   const big=document.createElement('canvas'),z=Math.min(1,2000/Math.max(b.width,b.height));big.width=b.width*z;big.height=b.height*z;big.getContext('2d',{willReadFrequently:true}).drawImage(b,0,0,big.width,big.height);
@@ -470,7 +469,7 @@ const cv=$('cv'),cx=cv.getContext('2d');let need=0,running=false,fit=true,z=1,ox
 const dpr=()=>Math.min(devicePixelRatio||1,2);
 function dirty(l){need=Math.max(need,l+1);pump()}
 async function pump(){if(running||busy||!cur)return;running=true;
- while(need&&!busy){const l=need,it=cur;need=0;try{if(l>2)await loadSrc(it);if(l>1)await loadTone(own(it),it);if(it==cur)await paint(it)}catch(e){say('Preview failed: '+e.message)}}
+ while(need&&!busy){const l=need,it=cur;need=0;try{if(l>2)await loadSrc(it);if(l>1)await loadTone(own(it),it);if(it==cur){if(toned==kind(p))await paint(it);else need=Math.max(need,2)}}catch(e){say('Preview failed: '+e.message)}}
  running=false;idle.splice(0).forEach(f=>f())}
 let idle=[],lastK=0;const settled=()=>running?new Promise(r=>idle.push(r)):Promise.resolve();
 async function paint(it){const r=$('stage').getBoundingClientRect(),d=dpr(),w=Math.round(r.width*d),h=Math.round(r.height*d);if(w<4||h<4)return;
