@@ -374,7 +374,7 @@ const dropPoint=i=>{if(i>0&&i<p.curve.length-1){cvs.on=-1;setCurve(p.curve.filte
 const small=matchMedia('(max-width:760px),(max-height:600px)'),TAB={'Copier wear':'Wear','Ink and paper':'Ink'};let tab='Looks';
 {let t='';for(const e of $('ctl').children){if(e.tagName=='H2')t=TAB[e.textContent]||e.textContent;e.dataset.tab=e.id=='curves'?'Curve':t}
  $('tabs').innerHTML=[...new Set([...$('ctl').children].map(e=>e.dataset.tab))].map(t=>`<button data-tab="${t}">${t}</button>`).join('')}
-function tabs(){const K=[...$('ctl').children],on=t=>K.some(e=>e.dataset.tab==t&&!(e.dataset.dep&&!e.dataset.dep.split('&').every(d=>{const[a,b]=d.split('=');return b?p[a]==b:p[a]})));
+function tabs(){const K=[...$('ctl').children],live=e=>e.tagName!='H2'&&!e.hidden&&(!e.classList.contains('pair')||[...e.children].some(c=>!c.hidden)),on=t=>K.some(e=>e.dataset.tab==t&&live(e)); // a tab with nothing to show is hidden
  if(!on(tab))tab='Looks';const shut=document.body.classList.contains('shut');
  for(const e of K)e.classList.toggle('off',e.dataset.tab!=tab);for(const b of $('tabs').children){b.hidden=!on(b.dataset.tab);b.setAttribute('aria-pressed',b.dataset.tab==tab&&!shut)}}
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=document.body.classList,same=b.dataset.tab==tab;c.toggle('shut',same&&!c.contains('shut')&&matchMedia('(max-width:760px)').matches);tab=b.dataset.tab;tabs();$('ctl').scrollTop=0;b.scrollIntoView({inline:'center',block:'nearest'});drawCurve()};
