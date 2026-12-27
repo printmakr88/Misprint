@@ -51,7 +51,7 @@ repeating-linear-gradient(var(--k) 0 2px,transparent 2px 60px) 0 24px/22px 100% 
 #film .x{position:absolute;right:0;top:0;width:24px;height:24px;font-size:18px}
 </style>
 <main>
- <div class="bar"><h1><i data-i="press"></i>Misprint</h1><span class="vent"></span><button id="add"><i data-i="photo"></i>Add photos</button><button id="undo3">Undo</button><button id="cmp" aria-pressed="false">Original</button><button id="fit" aria-pressed="true">Fit</button><button id="full" aria-pressed="false">100%</button><button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button></div>
+ <div class="bar"><h1><i data-i="press"></i>Misprint</h1><span class="vent"></span><button id="add"><i data-i="photo"></i>Add photos</button><button class="ur" id="undo3" aria-label="Undo" title="Undo"><i data-i="undo"></i></button><button class="ur" id="redo3" aria-label="Redo" title="Redo"><i data-i="redo"></i></button><button id="cmp" aria-pressed="false">Original</button><button id="fit" aria-pressed="true">Fit</button><button id="full" aria-pressed="false">100%</button><button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button></div>
  <div class="glass"><div id="stage" tabindex="0" aria-label="Preview. Drag to move, scroll or pinch to zoom."><canvas id="cv"></canvas></div></div>
  <div class="bar foot"><div id="film"></div><p class="by">Designed by <a href="#about">Ashley Taylor</a></p></div>
  <input id="file" type="file" accept="image/*" multiple hidden>
@@ -73,7 +73,7 @@ body.bw{--c:#000;--m:#000;--y:#fff}body.bw #film canvas{filter:grayscale(1)}body
 #slots [data-slot]{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:1px 7px;min-height:62px;padding:4px;border-radius:7px 7px 0 0;border-bottom-width:2px}#slots [data-slot]:active{margin:0;min-height:62px}
 #slots b{font-weight:400;font-size:27px}#slots small{grid-column:1/-1;font-size:17px;text-align:center}#slots [data-slot]:disabled::before{visibility:hidden}
 #slots [data-put]{margin-top:-2px;border-radius:0 0 7px 7px;font-size:18px}#slots [data-put]:active{margin-top:2px}
-#looks,.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two{margin-top:12px}.three{grid-template-columns:1fr 1fr 1fr}#looks button{padding:4px 9px;justify-content:flex-start;text-align:left}
+#looks,.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two{margin-top:12px}.one{grid-template-columns:1fr}#looks button{padding:4px 9px;justify-content:flex-start;text-align:left}
 .row{display:grid;grid-template-columns:1fr auto;align-items:center;margin-top:10px}
 #cg{display:block;width:100%;height:220px;background:var(--k);border-radius:8px;touch-action:none;cursor:crosshair;shape-rendering:crispEdges;user-select:none}
 .ends{display:flex;justify-content:space-between;margin:6px 2px 10px}.ends output{white-space:pre}
@@ -103,7 +103,8 @@ select{appearance:none;-webkit-appearance:none;width:100%;height:44px;padding:0 
 #save:active{background:var(--w);color:var(--k);margin:9px}
 #all{grid-column:1;padding:0 6px}#all:active{margin-top:4px}
 @media(max-width:980px) and (min-width:761px){body{grid-template-columns:minmax(0,1fr) 322px}.vent{display:none}.bar h1{flex:1 0 100%}}
-#tabs,#undo2{display:none}#save b{font-weight:400}
+button.ur{padding:0 8px}button.ur:disabled svg{fill:var(--k);-webkit-mask:repeating-conic-gradient(#000 0 25%,transparent 0 50%) 0 0/4px 4px;mask:repeating-conic-gradient(#000 0 25%,transparent 0 50%) 0 0/4px 4px}
+#tabs,#undo2,#redo2{display:none}#save b{font-weight:400}
 /* Phones: photo on top and always in view, one group of controls at a time below it. */
 @media(max-width:760px){
 html,body{height:100dvh;overscroll-behavior:none}
@@ -121,15 +122,15 @@ main,aside,.bar{display:contents}.bar h1,.vent,#zi,#zo{display:none}
 #ctl>:not(.off){margin-top:0}#ctl .row{margin-top:0;padding-bottom:4px}#ctl .seg{margin:4px 0 12px}#sets,#plates{margin-bottom:12px}body:not(.shut):has([data-tab=Curve][aria-pressed=true]){grid-template-rows:auto minmax(0,1fr) auto 246px auto}#cg{height:112px}.cv{margin-bottom:0}
 #out{grid-area:out;padding:8px 20px max(16px,calc(env(safe-area-inset-bottom) + 4px));grid-template-columns:minmax(0,1fr) auto auto;gap:8px}#out label span{display:none}
 #save{grid-column:auto;grid-row:auto;width:auto;height:46px;min-height:46px;flex-direction:row;gap:8px;padding:0 14px;margin:0;border-radius:23px;border-width:2px;box-shadow:none;font-size:20px;white-space:nowrap}#save:active{margin:0}
-#out select{border-radius:23px;height:46px;padding:0 26px 0 15px}#info{white-space:pre!important}#undo2{display:inline-flex}#undo2,#all{padding:0 10px}#save span{display:none}
-body.many #out{grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px}body.many #undo2{display:none}body.many #out{grid-template-columns:minmax(0,1fr) auto auto}#all{grid-column:auto;order:1;min-height:44px;font-size:0}#all::after{content:"Save all";font-size:18px}#save{order:2}}
+#out select{border-radius:23px;height:46px;padding:0 26px 0 15px}#info{white-space:pre!important}#undo2,#redo2{display:inline-flex}#all{padding:0 10px}#save span{display:none}
+body.many #out{grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px}body.many #undo2,body.many #redo2{display:none}body.many #out{grid-template-columns:minmax(0,1fr) auto auto}#all{grid-column:auto;order:1;min-height:44px;font-size:0}#all::after{content:"Save all";font-size:18px}#save{order:2}}
 /* Phones on their side, and other very short windows */
 @media(min-width:761px) and (max-height:600px){
 body{background:var(--w);padding:env(safe-area-inset-top) max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left));gap:0;grid-template-columns:minmax(0,1fr) 350px}main{padding-bottom:max(6px,env(safe-area-inset-bottom))}#out select{border-radius:22px;padding:0 26px 0 14px}#save span,#zi,#zo{display:none}.bar button{white-space:nowrap}main,aside{border-radius:0}main{border-right:4px solid var(--k)}aside{grid-template-rows:auto auto minmax(0,1fr) auto}
 .bar{padding:6px 10px;gap:6px;flex-wrap:nowrap}.vent,.bar h1,.bar button::before{display:none}.glass{margin:0 10px 8px;padding:0;background:var(--w)}.glass::before{display:none}.bar.foot{display:none}body.many .bar.foot{display:flex;padding-top:0}
-#undo3{display:none}#lcd{display:none}#tool{padding:6px 10px}#tool button{min-height:44px;font-size:20px}#tool button svg{width:22px;height:22px}#tool button:active{min-height:40px}
+#undo3,#redo3{display:none}#lcd{display:none}#tool{padding:6px 10px}#tool button{min-height:44px;font-size:20px}#tool button svg{width:22px;height:22px}#tool button:active{min-height:40px}
 #ctl{padding:10px 12px}#ctl>h2,#ctl>.off{display:none!important}#ctl>:not(.off){margin-top:0}#cg{height:130px}
-#out{padding:6px 14px max(12px,env(safe-area-inset-bottom));grid-template-columns:minmax(0,1fr) auto auto;gap:8px}#out label span{display:none}#save{grid-column:auto;grid-row:auto;width:auto;height:44px;min-height:44px;flex-direction:row;gap:8px;padding:0 14px;margin:0;border-radius:22px;border-width:2px;box-shadow:none;font-size:20px}#save:active{margin:0}#undo2{display:inline-flex}#all{grid-column:1/-1}}
+#out{padding:6px 14px max(12px,env(safe-area-inset-bottom));grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px}#out label span{display:none}#save{grid-column:auto;grid-row:auto;width:auto;height:44px;min-height:44px;flex-direction:row;gap:8px;padding:0 14px;margin:0;border-radius:22px;border-width:2px;box-shadow:none;font-size:20px}#save:active{margin:0}#undo2,#redo2{display:inline-flex}#all{grid-column:1/-1}}
 @media(max-width:760px),(max-height:600px){
 #tabs{display:flex;overflow-x:auto;scrollbar-width:none;border-top:2px solid var(--k);background:var(--w)}#tabs::-webkit-scrollbar{display:none}
 #tabs button{flex:1 0 auto;min-height:44px;padding:0 13px;border:0;border-right:2px solid var(--k);border-radius:0;font-size:20px}#tabs button:last-child{border-right:0}#tabs button::before{display:none}#tabs button:active{margin:0;min-height:44px}
@@ -143,14 +144,15 @@ input[type=range]{touch-action:pan-y;height:40px;background-position:0 15px,0 10
 #cmp,#fit,#full{grid-area:glass;align-self:end;justify-self:end;z-index:2;width:74px;min-height:44px;padding:0 4px}#full{margin:0 8px 8px 0}#fit{margin:0 8px 8px 0}#cmp{margin:0 8px 56px 0}#fit[aria-pressed=true],#fit:not([aria-pressed=true])~#full{display:none}
 #cmp:active,#fit:active,#full:active{margin-top:0;min-height:40px}
 #lcd{grid-area:glass;align-self:start;z-index:2;margin:8px;pointer-events:none}#info{display:none}#lcd:has(#msg:empty):has(#prog[hidden]){display:none}
-#undo3{display:none}body.many #undo3{display:inline-flex;grid-area:glass;align-self:end;justify-self:end;z-index:2;width:74px;padding:0 4px;margin:0 8px 104px 0;font-size:18px}body.many #undo3:active{margin-top:0;min-height:40px}
+#undo3,#redo3{display:none}body.many :is(#undo3,#redo3){display:inline-flex;grid-area:glass;align-self:end;justify-self:end;z-index:2;width:44px;margin:0 8px 104px 0}body.many #undo3{margin-right:56px}body.many :is(#undo3,#redo3):active{margin-top:0;min-height:40px}
+#out{grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px;padding-inline:14px}
 body.many .bar.foot{margin-right:82px;padding:0 0 6px 4px}
 #out{padding-top:6px;padding-bottom:max(10px,calc(env(safe-area-inset-bottom) + 2px))}}
 @media(max-width:375px){#add::after{content:none}#add{padding:0 12px}}
 </style>
 <aside><div id="lcd"><div id="info">Warming up</div><div id="prog" hidden><i></i></div><div id="msg" role="status"></div></div><div id="tool" role="group" aria-label="Tool"><button data-tool="grit"><i data-i="toner"></i>Toner</button><button data-tool="half"><i data-i="dots"></i>Halftone</button></div><div id="tabs" role="group" aria-label="Controls"></div><div id="ctl"></div>
  <div id="out"><label><span>Print size</span><select id="size"><option value="0">Photo’s own size</option><option value="2400">2400 px, 8 in</option><option value="3600">3600 px, 12 in</option><option value="5400">5400 px, 18 in</option><option value="7200">7200 px, 24 in</option><option value="10800">10800 px, 36 in</option></select></label>
- <button id="undo2">Undo</button><button id="save"><i data-i="disk"></i><b>Save<span> PNG</span></b></button><button id="all" hidden>Save all as ZIP</button></div>
+ <button class="ur" id="undo2" aria-label="Undo" title="Undo"><i data-i="undo"></i></button><button class="ur" id="redo2" aria-label="Redo" title="Redo"><i data-i="redo"></i></button><button id="save"><i data-i="disk"></i><b>Save<span> PNG</span></b></button><button id="all" hidden>Save all as ZIP</button></div>
 </aside>
 <style>
 /* credit and the overview page */
@@ -378,6 +380,17 @@ const ICON={press:`...#########....
 #.#.#####....#.#
 #.#..........#.#
 ################`,dots:[...Array(17)].map((_,y)=>[...Array(17)].map((_,x)=>{const i=x/6|0,j=y/6|0,r=[.8,1.3,1.9,2.3,2.7][i+j];return Math.hypot(x-i*6-2,y-j*6-2)<r?'#':'.'}).join('')).join('\n')};
+ICON.undo=`...#........
+..##........
+.########...
+##########..
+.###....###.
+..##.....##.
+...#.....##.
+.........##.
+........###.
+...#######..
+...######...`;ICON.redo=ICON.undo.split('\n').map(l=>[...l].reverse().join('')).join('\n');
 document.querySelectorAll('[data-i]').forEach(e=>{const R=ICON[e.dataset.i].split('\n'),w=R[0].length,k=e.dataset.i=='photo'||e.dataset.i=='disk'?1.5:2;e.outerHTML=`<svg class="i" aria-hidden="true" width="${w*k}" height="${R.length*k}" viewBox="0 0 ${w} ${R.length}"><path d="${R.map((l,y)=>[...l].map((c,x)=>c=='#'?`M${x} ${y}h1v1h-1z`:'').join('')).join('')}"/></svg>`});
 /* thumbnails: one bit per channel */
 function onebit(c){const n=52,o=document.createElement('canvas');o.width=o.height=n;const x=o.getContext('2d');x.drawImage(c,0,0,n,n);const m=x.getImageData(0,0,n,n),d=m.data;for(let c=0;c<3;c++){const g=new Float32Array(n*n);for(let i=0;i<n*n;i++)g[i]=(d[i*4+c]-128)*1.2+138;
@@ -420,7 +433,7 @@ function tool(m){if(m==p.mode)return;kept[p.mode]={...p};p={...kept[m],...inks()
 /* the ink choice carries across Toner and Halftone */
 $('tool').onclick=e=>{const b=e.target.closest('button');if(b&&!busy)tool(b.dataset.tool)};
 $('size').value=store('cp-size')??'3600';
-$('ctl').innerHTML='<h2>Presets</h2><div id="slots">'+[0,1,2].map(i=>`<div><button data-slot="${i}"><b>${i+1}</b><small></small></button><button data-put="${i}"></button></div>`).join('')+'</div><h2>Looks</h2><div id="looks">'+Object.keys(LOOKS).map(k=>`<button data-look="${k}">${k}</button>`).join('')+'<button id="shuffle">Shuffle print</button></div><div class="two three"><button id="undo">Undo</button><button id="redo">Redo</button><button id="reset">Reset</button></div>'+
+$('ctl').innerHTML='<h2>Presets</h2><div id="slots">'+[0,1,2].map(i=>`<div><button data-slot="${i}"><b>${i+1}</b><small></small></button><button data-put="${i}"></button></div>`).join('')+'</div><h2>Looks</h2><div id="looks">'+Object.keys(LOOKS).map(k=>`<button data-look="${k}">${k}</button>`).join('')+'<button id="shuffle">Shuffle print</button></div><div class="two one"><button id="reset">Reset</button></div>'+
 UI.map(([t,k,l,a,b,c,u,dep])=>{if(t=='k'||t=='w')dep=a;const at=dep?` data-dep="${dep}"`:'';return t=='w'?`<div id="${k}"${at} role="group" aria-label="${k=='sets'?'Ink sets':'Plates'}"></div>`:t=='v'?`<div id="curves"><svg id="cg" tabindex="0" role="application" aria-label="Tone curve. Arrow keys move the chosen point, N chooses the next one, Delete removes it."></svg><div class="ends"><span>Shadows</span><output id="cio"></output><span>Highlights</span></div><div class="cv"><button data-c="line">Straight</button><button data-c="punch">Punch</button><button data-c="lift">Lift darks</button><button data-c="deep">Deepen</button></div></div>`:t=='h'?`<h2${at}>${k}</h2>`:t=='n'?`<p class="note">${k}</p>`:t=='r'?`${k=='lpi'?'<div class="pair">':''}<div class="row"${at}><label for="${k}">${l}</label><output id="${k}-o" for="${k}"></output><input type="range" id="${k}" min="${a}" max="${b}" step="${c}" data-u="${u}"></div>${k=='angle'?'</div>':''}`:t=='s'?`<div class="seg"${at} role="group" aria-label="${l}">${Object.entries(a).map(([v,n])=>`<button data-k="${k}" data-v="${v}">${n}</button>`).join('')}</div>`:t=='c'?`<label class="ck"${at}><input type="checkbox" id="${k}">${l}</label>`:`<label class="col"${at}>${l}<input type="color" id="${k}"></label>`}).join('')+'<h2>About</h2><p id="credit">Designed by Ashley Taylor<br><a href="#about">What is Misprint?</a><br><a href="https://cringeworthy.rodeo" target="_blank" rel="noopener">cringeworthy.rodeo</a></p>';
 /* ---- curves: left is the photo's dark end, up is lighter ---- */
 const CURVES={line:[[0,0],[255,255]],punch:[[0,0],[64,40],[192,216],[255,255]],lift:[[0,0],[56,92],[150,172],[255,255]],deep:[[0,0],[110,74],[200,176],[255,255]]};
@@ -467,7 +480,7 @@ function sync(){for(const [t,k] of UI){if(t=='r'){$(k).value=p[k];$(k+'-o').text
  document.body.classList.toggle('bw',isBW(p));
  const [undo,redo]=hist[p.mode];document.querySelectorAll('[data-tool]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tool==p.mode));document.querySelectorAll('[data-look]').forEach(b=>b.hidden=(LOOKS[b.dataset.look].mode||'grit')!=p.mode);store('cp-tools',{...kept,[p.mode]:p});document.querySelectorAll('[data-slot]').forEach(b=>{const i=+b.dataset.slot,o=slots[p.mode][i],q=b.nextElementSibling;b.disabled=!o;b.setAttribute('aria-pressed',!!o&&norm(o)==norm(p));
   b.querySelector('small').textContent=!o?'Empty':o.mode=='half'?`${o.lpi} lpi ${o.angle}°`:`${{grain:'Toner',diffusion:'Diffusion',atkinson:'Atkinson'}[o.style]} ${o.grain}`;b.setAttribute('aria-label',`Load preset ${i+1}`+(o?'':', empty'));
-  q.textContent=!o?'Save':sure==i?'Sure?':'Replace';q.setAttribute('aria-label',`${o?'Replace':'Save to'} preset ${i+1}`)});drawCurve();document.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',JSON.stringify(CURVES[b.dataset.c])==JSON.stringify(p.curve)));$('undo').disabled=$('undo2').disabled=$('undo3').disabled=!undo.length;tabs();$('reset').disabled=norm(base())==norm(p);$('redo').disabled=!redo.length;for(const o of $('size').options)if(+o.value)o.textContent=`${o.value/300} in, ${o.value*Math.max(1,p.mode=='half'?Math.min(+p.smooth,Math.floor(21600/o.value)):1)} px`;store('cp-set',p)}
+  q.textContent=!o?'Save':sure==i?'Sure?':'Replace';q.setAttribute('aria-label',`${o?'Replace':'Save to'} preset ${i+1}`)});drawCurve();document.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',JSON.stringify(CURVES[b.dataset.c])==JSON.stringify(p.curve)));$('undo2').disabled=$('undo3').disabled=!undo.length;tabs();$('reset').disabled=norm(base())==norm(p);$('redo2').disabled=$('redo3').disabled=!redo.length;for(const o of $('size').options)if(+o.value)o.textContent=`${o.value/300} in, ${o.value*Math.max(1,p.mode=='half'?Math.min(+p.smooth,Math.floor(21600/o.value)):1)} px`;store('cp-set',p)}
 const commit=()=>{sure=-1;const n=JSON.stringify(p);if(n!=last){hist[p.mode][0].push(last);hist[p.mode][1].length=0;last=n}sync()};
 const apply=o=>{p={...D,...o,seed:p.seed};commit();dirty(1)};
 $('ctl').addEventListener('input',e=>{const t=e.target,k=t.id;if(!(k in D))return;p[k]=t.type=='checkbox'?t.checked:t.type=='range'?+t.value:t.value;if(t.type=='range')$(k+'-o').textContent=t.value+t.dataset.u;dirty(1)});
@@ -478,11 +491,11 @@ $('ctl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   slots[p.mode][i]={...p};store('cp-slots',slots);sync();say(store('cp-slots')?`Saved to preset ${i+1}`:'Saved until you close this page. This browser blocks storage.')}
  else if(b.id=='shuffle'){p.seed=1+Math.random()*1e9|0;commit();dirty(1);say('New accidents. Undo brings the last print back.')}else if(b.id=='reset'){cvs.on=-1;apply(base());say('Reset. Undo brings your settings back.')}else if(b.dataset.c){cvs.on=-1;p.curve=CURVES[b.dataset.c];commit();dirty(1)}else if(b.dataset.look)apply({...LOOKS[b.dataset.look],...inks()});else if(b.dataset.set){const[m,n,c]=SETS[b.dataset.set];const turn=m!=p.cmode;p.cmode=m;SK[m].forEach((k,i)=>p[k]=c[i]);commit();dirty(turn?1:0);const q=$('sets').querySelector(`[data-set="${b.dataset.set}"]`);q&&q.focus({preventScroll:true})}
  else if(b.dataset.plate){const i=+b.dataset.plate;p.on=[...p.on].map((v,j)=>j==i?1-v:v).join('');commit();dirty(0);$('plates').children[i].focus({preventScroll:true})}
- else if(b.dataset.k){const k=b.dataset.k,v=b.dataset.v;p[k]=v;commit();dirty(1)}else step(b.id)});
+ else if(b.dataset.k){const k=b.dataset.k,v=b.dataset.v;p[k]=v;commit();dirty(1)}});
 function step(w){const[u,d]=hist[p.mode],a=w=='undo'?u:d,b=w=='undo'?d:u;if(!a.length)return;b.push(last);last=a.pop();p=JSON.parse(last);sync();dirty(1)}
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=='z'){e.preventDefault();step(e.shiftKey?'redo':'undo')}});
 let quiet;const say=t=>{$('msg').textContent=t;clearTimeout(quiet);if(t&&small.matches)quiet=setTimeout(()=>{if(!busy&&$('msg').textContent==t)$('msg').textContent=''},4500)};
-$('undo2').onclick=$('undo3').onclick=()=>step('undo');
+$('undo2').onclick=$('undo3').onclick=()=>step('undo');$('redo2').onclick=$('redo3').onclick=()=>step('redo');
 /* ---- photos ---- */
 let items=[],cur=null,busy=false;
 const MAXW=matchMedia('(max-width:760px)').matches?2000:3000;
@@ -585,7 +598,7 @@ function zip(fs){const parts=[],cd=[];let off=0,cl=0;const le=(...a)=>{const o=[
  return new Blob([...parts,...cd,le([0x06054b50,4],[0,2],[0,2],[fs.length,2],[fs.length,2],[cl,4],[off,4],[0,2])],{type:'application/zip'})}
 async function deliver(name,data){const d=await dl;if(d){try{await d.save({filename:name,data});say('Saved '+name)}catch(e){say(e.code=='declined'?'Not saved. Press save to try again.':e.code=='too_large'?'That file is too big to save here. Choose a smaller print size.':'Saving didn’t work here. Open this page on claude.ai in a browser and try again.')}}
  else if(!self.claude){const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=name;a.click();say('Saved '+name)}else say('Saving isn’t available in this view. Open the page on claude.ai while signed in.')}
-async function exportAll(list){if(busy||!list.length)return;busy=true;await settled();const ui=[...document.querySelectorAll('#tool button,#ctl input,#ctl button,#out button,#out select,#add,#undo3')].filter(e=>!e.disabled);ui.forEach(e=>e.disabled=true);$('prog').hidden=false;const bar=$('prog').firstChild,made=[],used={};
+async function exportAll(list){if(busy||!list.length)return;busy=true;await settled();const ui=[...document.querySelectorAll('#tool button,#ctl input,#ctl button,#out button,#out select,#add,#undo3,#redo3')].filter(e=>!e.disabled);ui.forEach(e=>e.disabled=true);$('prog').hidden=false;const bar=$('prog').firstChild,made=[],used={};
  try{for(const [i,it] of list.entries()){say(list.length>1?`Printing ${i+1} of ${list.length}`:'Printing');await loadSrc(it);await loadTone(own(it),it);const f=await png(it,t=>bar.style.width=(i+t)/list.length*100+'%');let n=it.name.replace(/[^\p{L}\p{N} ._-]/gu,'')||'photo';used[n]=(used[n]||0)+1;if(used[n]>1)n+='-'+used[n];made.push({...f,name:n+(isBW(p)?'-misprint-bw.png':'-misprint-color.png')})}
   if(made.length==1)await deliver(made[0].name,made[0].blob);else if(made.reduce((a,f)=>a+f.size,0)>4e9)say('Those files add up to more than a ZIP can hold. Choose a smaller print size.');else await deliver('misprint-prints.zip',zip(made))}
  catch(e){say('Printing stopped: '+e.message+'. A smaller print size needs less memory.')}
