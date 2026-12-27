@@ -51,7 +51,7 @@ repeating-linear-gradient(var(--k) 0 2px,transparent 2px 60px) 0 24px/22px 100% 
 #film .x{position:absolute;right:0;top:0;width:24px;height:24px;font-size:18px}
 </style>
 <main>
- <div class="bar"><h1><i data-i="press"></i>Misprint</h1><span class="vent"></span><button id="add"><i data-i="photo"></i>Add photos</button><button id="cmp" aria-pressed="false">Original</button><button id="fit" aria-pressed="true">Fit</button><button id="full" aria-pressed="false">100%</button><button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button></div>
+ <div class="bar"><h1><i data-i="press"></i>Misprint</h1><span class="vent"></span><button id="add"><i data-i="photo"></i>Add photos</button><button id="undo3">Undo</button><button id="cmp" aria-pressed="false">Original</button><button id="fit" aria-pressed="true">Fit</button><button id="full" aria-pressed="false">100%</button><button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button></div>
  <div class="glass"><div id="stage" tabindex="0" aria-label="Preview. Drag to move, scroll or pinch to zoom."><canvas id="cv"></canvas></div></div>
  <div class="bar foot"><div id="film"></div><p class="by">Designed by <a href="#about">Ashley Taylor</a></p></div>
  <input id="file" type="file" accept="image/*" multiple hidden>
@@ -127,7 +127,7 @@ body.many #out{grid-template-columns:minmax(0,1fr) auto auto auto;gap:6px}body.m
 @media(min-width:761px) and (max-height:600px){
 body{background:var(--w);padding:env(safe-area-inset-top) max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left));gap:0;grid-template-columns:minmax(0,1fr) 350px}main{padding-bottom:max(6px,env(safe-area-inset-bottom))}#out select{border-radius:22px;padding:0 26px 0 14px}#save span,#zi,#zo{display:none}.bar button{white-space:nowrap}main,aside{border-radius:0}main{border-right:4px solid var(--k)}aside{grid-template-rows:auto auto minmax(0,1fr) auto}
 .bar{padding:6px 10px;gap:6px;flex-wrap:nowrap}.vent,.bar h1,.bar button::before{display:none}.glass{margin:0 10px 8px;padding:0;background:var(--w)}.glass::before{display:none}.bar.foot{display:none}body.many .bar.foot{display:flex;padding-top:0}
-#lcd{display:none}#tool{padding:6px 10px}#tool button{min-height:44px;font-size:20px}#tool button svg{width:22px;height:22px}#tool button:active{min-height:40px}
+#undo3{display:none}#lcd{display:none}#tool{padding:6px 10px}#tool button{min-height:44px;font-size:20px}#tool button svg{width:22px;height:22px}#tool button:active{min-height:40px}
 #ctl{padding:10px 12px}#ctl>h2,#ctl>.off{display:none!important}#ctl>:not(.off){margin-top:0}#cg{height:130px}
 #out{padding:6px 14px max(12px,env(safe-area-inset-bottom));grid-template-columns:minmax(0,1fr) auto auto;gap:8px}#out label span{display:none}#save{grid-column:auto;grid-row:auto;width:auto;height:44px;min-height:44px;flex-direction:row;gap:8px;padding:0 14px;margin:0;border-radius:22px;border-width:2px;box-shadow:none;font-size:20px}#save:active{margin:0}#undo2{display:inline-flex}#all{grid-column:1/-1}}
 @media(max-width:760px),(max-height:600px){
@@ -143,6 +143,7 @@ input[type=range]{touch-action:pan-y;height:40px;background-position:0 15px,0 10
 #cmp,#fit,#full{grid-area:glass;align-self:end;justify-self:end;z-index:2;width:74px;min-height:44px;padding:0 4px}#full{margin:0 8px 8px 0}#fit{margin:0 8px 8px 0}#cmp{margin:0 8px 56px 0}#fit[aria-pressed=true],#fit:not([aria-pressed=true])~#full{display:none}
 #cmp:active,#fit:active,#full:active{margin-top:0;min-height:40px}
 #lcd{grid-area:glass;align-self:start;z-index:2;margin:8px;pointer-events:none}#info{display:none}#lcd:has(#msg:empty):has(#prog[hidden]){display:none}
+#undo3{display:none}body.many #undo3{display:inline-flex;grid-area:glass;align-self:end;justify-self:end;z-index:2;width:74px;padding:0 4px;margin:0 8px 104px 0;font-size:18px}body.many #undo3:active{margin-top:0;min-height:40px}
 body.many .bar.foot{margin-right:82px;padding:0 0 6px 4px}
 #out{padding-top:6px;padding-bottom:max(10px,calc(env(safe-area-inset-bottom) + 2px))}}
 @media(max-width:375px){#add::after{content:none}#add{padding:0 12px}}
@@ -160,7 +161,9 @@ body.many .bar.foot{margin-right:82px;padding:0 0 6px 4px}
 #about .lead{font-size:27px;line-height:1.2;max-width:26em;margin:0 0 22px}#about ol,#about ul{margin:0;padding-left:1.3em;max-width:38em}#about li{margin:7px 0}
 #pics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}#pics figure{margin:0}#pics img{display:block;width:100%;height:auto;border:2px solid var(--k)}#pics figcaption{font-size:18px;line-height:1.15;margin-top:6px}
 #about footer{margin-top:36px;padding-top:16px;border-top:2px solid var(--k);display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between}#about footer a{padding:6px 0}
+/* one credit per screen: beside the tray, or in the About tab where there is no tray */
 @media(max-width:760px),(max-height:600px){.by{display:none}}
+@media(min-width:761px) and (min-height:601px){#credit,#ctl h2:has(+#credit){display:none}}
 @media(max-width:600px){#pics{grid-template-columns:1fr 1fr}#about h1{font-size:38px}#about .lead{font-size:24px}}
 </style>
 <section id="about" role="dialog" aria-modal="true" aria-labelledby="about-t" hidden><div>
@@ -171,7 +174,7 @@ body.many .bar.foot{margin-right:82px;padding:0 0 6px 4px}
 <ol><li>Add a photo, or drop or paste one in.</li><li>Pick Toner for copier grit or Halftone for dots, then choose a look.</li><li>Under Color, print in full color, two inks or one ink. Swap any ink, or the paper.</li><li>Use Tone to lighten, darken, or bring back midtones.</li><li>Choose a print size, up to 36 inches, and save a PNG.</li></ol>
 <h2>Good to know</h2>
 <ul><li>Your photos never leave your device.</li><li>Zoom to 100% to see the real dots and grain.</li><li>Three presets for each tool are kept in this browser.</li></ul>
-<footer><span>Designed by Ashley Taylor</span><a href="https://cringeworthy.rodeo" target="_blank" rel="noopener">cringeworthy.rodeo</a></footer>
+<footer><a href="https://cringeworthy.rodeo" target="_blank" rel="noopener">cringeworthy.rodeo</a></footer>
 </div></section>
 <script>
 /* A smooth curve through the points that never overshoots: value in 0-255 -> value out 0-255. */
@@ -189,7 +192,12 @@ function kernel(){
   const t=new Float32Array(a.length),k=1/(2*r+1);
   const go=(I,O,n,m,sn,sm)=>{for(let j=0;j<m;j++){const b=j*sm;let s=0;const at=i=>I[b+(wrap?(i+n*8)%n:i<0?0:i>=n?n-1:i)*sn];
    for(let i=-r;i<=r;i++)s+=at(i);for(let i=0;i<n;i++){O[b+i*sn]=s*k;const p=i+r+1,q=i-r;s+=(p<n?I[b+p*sn]:at(p))-(q>=0?I[b+q*sn]:at(q))}}};
-  go(a,t,w,h,1,w);go(t,a,h,w,w,1);return a};
+  go(a,t,w,h,1,w);
+  // down the columns, but a whole row at a time: same sums, far fewer cache misses
+  const S=new Float64Array(w),R=y=>(wrap?(y+h*8)%h:y<0?0:y>=h?h-1:y)*w;
+  for(let y=-r;y<=r;y++){const o=R(y);for(let x=0;x<w;x++)S[x]+=t[o+x]}
+  for(let y=0;y<h;y++){const o=y*w,p=R(y+r+1),q=R(y-r);for(let x=0;x<w;x++){a[o+x]=S[x]*k;S[x]+=t[p+x]-t[q+x]}}
+  return a};
  function noise(){ // band-passed noise, equalised so every level is equally common: reads as toner worms
   let s=90210;const n=S*S,a=new Float32Array(n);
   for(let i=0;i<n;i++){s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;a[i]=((t^t>>>14)>>>0)/4294967296}
@@ -207,9 +215,14 @@ function kernel(){
  let pl=0;const tone=(X,Y)=>{const w=T.w,h=T.h,d=T.ds[pl];X=X<0?0:X>w-1.001?w-1.001:X;Y=Y<0?0:Y>h-1.001?h-1.001:Y;const a=X|0,b=Y|0,f=X-a,g=Y-b,i=b*w+a;
   return ((d[i]*(1-f)+d[i+1]*f)*(1-g)+(d[i+w]*(1-f)+d[i+w+1]*f)*g)/255};
  const MIX={all:[.3,.55,.15],red:[.85,.15,0],green:[.05,.9,.05],blue:[0,.2,.8]};
- let gray,fine,wide,key,hist,lv;
- function makeTone(p){const {w,h,px,up}=src,n=w*h,mono=p.cmode==='mono',mix=mono?p.mix:'all';
-  if(key!==mix){key=mix;const m=MIX[mix];gray=new Float32Array(n);const H=new Uint32Array(256);
+ let gray,fine,wide,key,hist,lv,small=null;
+ /* the prepared photo at half size, for quick drafts */
+ const halve=()=>{const {w,h,px}=src,W=w>>1,H=h>>1,o={w:W,h:H,px:new Uint8ClampedArray(W*H*4)};
+  for(const [k,a] of [['gray',gray],['fine',fine],['wide',wide]]){const b=o[k]=new Float32Array(W*H);for(let y=0,j=0;y<H;y++)for(let x=0,i=y*2*w;x<W;x++,i+=2)b[j++]=(a[i]+a[i+1]+a[i+w]+a[i+w+1])/4}
+  for(let y=0,j=0;y<H;y++)for(let x=0,i=y*2*w*4;x<W;x++,i+=8,j+=4)for(let c=0;c<3;c++)o.px[j+c]=(px[i+c]+px[i+4+c]+px[i+w*4+c]+px[i+w*4+4+c])/4;
+  return o};
+ function makeTone(p,lo){const {w,h,px,up}=src,n=w*h,mono=p.cmode==='mono',mix=mono?p.mix:'all';
+  if(key!==mix){key=mix;small=null;const m=MIX[mix];gray=new Float32Array(n);const H=new Uint32Array(256);
    for(let i=0;i<n;i++){const v=px[i*4]*m[0]+px[i*4+1]*m[1]+px[i*4+2]*m[2];gray[i]=v;H[v|0]++}
    let lo=0,hi=255,c=0;while(lo<250&&(c+=H[lo])<n*.006)lo++;c=0;while(hi>lo+5&&(c+=H[hi])<n*.006)hi--;
    for(let i=0;i<n;i++)gray[i]=(gray[i]-lo)/(hi-lo);
@@ -217,6 +230,8 @@ function kernel(){
    if(up>1.4){const r=Math.max(1,Math.round(up*.45));box(gray,w,h,r);box(gray,w,h,r)}
    const L=Math.max(w,h);fine=gray.slice();const r=Math.max(1,Math.round(L*.0022+up*.4));box(fine,w,h,r);box(fine,w,h,r);
    wide=gray.slice();const R=Math.round(L*.028);box(wide,w,h,R);box(wide,w,h,R)}
+  return split(p,lo&&w>900?small??=halve():{w,h,px,gray,fine,wide})}
+ function split(p,{w,h,px,gray,fine,wide}){const n=w*h,mono=p.cmode==='mono';
   /* Colour: tone is shaped on lightness, the photo's own hue is laid back over it, then split into one plate per ink. */
   const full=p.cmode==='full',ds=[...Array(mono?1:full?4:2)].map(()=>new Uint8ClampedArray(n)),d=ds[0],sat=p.sat/50*255/(255*(lv[1]-lv[0])),bk=p.bk/100,cl=x=>x<0?0:x>1?1:x,A=p.detail/100*4.5,B=p.local/100*1.5,C=Math.pow(2.6,p.contrast/50),b=p.bright/200,hw=p.hold/100,md=p.mid/100,dk=Math.max(0,-p.bright/100),dg=1+1.5*dk,dm=1-.8*Math.pow(dk,1.5); // darker: deepen the tones, then lay toner over the whites too
  
@@ -242,7 +257,7 @@ function kernel(){
    const t=e0;e0=e1;e1=e2;e2=t;e2.fill(0)}
   return{c,w,h,b}}
  const hex=c=>[1,3,5].map(i=>parseInt(c.substr(i,2),16)),ss01=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
- function render({x0,y0,step,w,h,q,W,H,p,K}){ // K: extra pixels per dot in halftones
+ function render({x0,y0,step,w,h,q,W,H,p,K,row=0}){ // K: extra pixels per dot in halftones
   seedTo(p.seed);const rnd=p.rnd/100,out=new Uint8ClampedArray(w*h*4),sx=T.w/W,sy=T.h/H,k=3.4/p.grain,half=p.mode==='half',spread=p.grit/100;
   const shadow=half?0:p.shadow/100,wear=half?0:p.wear/100,st=p.streak/100,I1=hex(p.ink),I2=hex(p.ink2),P=hex(p.paper),two=p.two&&!half&&p.cmode==='mono',cov=(p.cover-50)/100;
   const dark=(X,Y)=>shade(X,Y,sx,sy,st,K,rnd);
@@ -287,7 +302,7 @@ function kernel(){
   const aa=q>1||step>1?.02:.09;
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){let k1=0,k2=0,z=0,cr=0,cg=0,cb=0,nk=0;
    for(let t=0;t<q*q;t++){let X=x+.5,Y=y+.5;
-    if(q>1){const j=Math.imul(x*73856093^y*19349663^t*83492791,0x5bd1e995);X=x+(t%q+(j>>>8&255)/256)/q;Y=y+((t/q|0)+(j>>>18&255)/256)/q}
+    if(q>1){const j=Math.imul(x*73856093^(y+row)*19349663^t*83492791,0x5bd1e995);X=x+(t%q+(j>>>8&255)/256)/q;Y=y+((t/q|0)+(j>>>18&255)/256)/q}
     X=x0+X*step;Y=y0+Y*step;if(X<0||Y<0||X>=W||Y>=H)continue;z++;
     const X0=X,Y0=Y;let bits=0;for(let i=0;i<np;i++){if(!on[i])continue;pl=i;SU=seeds[i][0];SV=seeds[i][1];SD=seeds[i][2];X=X0-sl[i][0];Y=Y0-sl[i][1];if(X<0||Y<0||X>=W||Y>=H)continue;
     let a,d=0;
@@ -369,7 +384,7 @@ function onebit(c){const n=52,o=document.createElement('canvas');o.width=o.heigh
  for(let i=0;i<n*n;i++){const v=g[i]>128?255:0,e=(g[i]-v)/8,X=i%n;d[i*4+c]=v;for(const[a,b]of[[1,0],[2,0],[-1,1],[0,1],[1,1],[0,2]])if(X+a>=0&&X+a<n&&i+a+b*n<n*n)g[i+a+b*n]+=e}}x.putImageData(m,0,0);return o}
 const $=i=>document.getElementById(i),dl=self.claude?.use?claude.use('downloads'):Promise.resolve(null);
 /* ---- workers ---- */
-const wurl=URL.createObjectURL(new Blob([`${curveLUT};const K=(${kernel})();onmessage=e=>{const m=e.data;let r=null,t=[];try{if(m.op=='src')K.src(m);if(m.op=='tone')r=K.makeTone(m.p);if(m.op=='set')K.set(m.t);if(m.op=='dither')r=K.dither(m);if(m.op=='setG')K.setG(m.g);if(m.op=='render'){r=K.render(m);t=[r.buffer]}postMessage({id:m.id,r},t)}catch(x){postMessage({id:m.id,err:String(x)})}}`],{type:'text/javascript'}));
+const wurl=URL.createObjectURL(new Blob([`${curveLUT};const K=(${kernel})();onmessage=e=>{const m=e.data;let r=null,t=[];try{if(m.op=='src')K.src(m);if(m.op=='tone')r=K.makeTone(m.p,m.lo);if(m.op=='set')K.set(m.t);if(m.op=='dither')r=K.dither(m);if(m.op=='setG')K.setG(m.g);if(m.op=='render'){r=K.render(m);t=[r.buffer]}postMessage({id:m.id,r},t)}catch(x){postMessage({id:m.id,err:String(x)})}}`],{type:'text/javascript'}));
 const pool=[...Array(Math.max(2,Math.min(8,(navigator.hardwareConcurrency||4)-1)))].map(()=>new Worker(wurl)),wait=new Map;let seq=0;
 pool.forEach(w=>w.onmessage=e=>{const f=wait.get(e.data.id);wait.delete(e.data.id);e.data.err?f[1](Error(e.data.err)):f[0](e.data.r)});
 const ask=(w,m,t=[])=>new Promise((a,b)=>{m.id=++seq;wait.set(m.id,[a,b]);w.postMessage(m,t)});
@@ -452,7 +467,7 @@ function sync(){for(const [t,k] of UI){if(t=='r'){$(k).value=p[k];$(k+'-o').text
  document.body.classList.toggle('bw',isBW(p));
  const [undo,redo]=hist[p.mode];document.querySelectorAll('[data-tool]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tool==p.mode));document.querySelectorAll('[data-look]').forEach(b=>b.hidden=(LOOKS[b.dataset.look].mode||'grit')!=p.mode);store('cp-tools',{...kept,[p.mode]:p});document.querySelectorAll('[data-slot]').forEach(b=>{const i=+b.dataset.slot,o=slots[p.mode][i],q=b.nextElementSibling;b.disabled=!o;b.setAttribute('aria-pressed',!!o&&norm(o)==norm(p));
   b.querySelector('small').textContent=!o?'Empty':o.mode=='half'?`${o.lpi} lpi ${o.angle}°`:`${{grain:'Toner',diffusion:'Diffusion',atkinson:'Atkinson'}[o.style]} ${o.grain}`;b.setAttribute('aria-label',`Load preset ${i+1}`+(o?'':', empty'));
-  q.textContent=!o?'Save':sure==i?'Sure?':'Replace';q.setAttribute('aria-label',`${o?'Replace':'Save to'} preset ${i+1}`)});drawCurve();document.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',JSON.stringify(CURVES[b.dataset.c])==JSON.stringify(p.curve)));$('undo').disabled=$('undo2').disabled=!undo.length;tabs();$('reset').disabled=norm(base())==norm(p);$('redo').disabled=!redo.length;for(const o of $('size').options)if(+o.value)o.textContent=`${o.value/300} in, ${o.value*Math.max(1,p.mode=='half'?Math.min(+p.smooth,Math.floor(21600/o.value)):1)} px`;store('cp-set',p)}
+  q.textContent=!o?'Save':sure==i?'Sure?':'Replace';q.setAttribute('aria-label',`${o?'Replace':'Save to'} preset ${i+1}`)});drawCurve();document.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',JSON.stringify(CURVES[b.dataset.c])==JSON.stringify(p.curve)));$('undo').disabled=$('undo2').disabled=$('undo3').disabled=!undo.length;tabs();$('reset').disabled=norm(base())==norm(p);$('redo').disabled=!redo.length;for(const o of $('size').options)if(+o.value)o.textContent=`${o.value/300} in, ${o.value*Math.max(1,p.mode=='half'?Math.min(+p.smooth,Math.floor(21600/o.value)):1)} px`;store('cp-set',p)}
 const commit=()=>{sure=-1;const n=JSON.stringify(p);if(n!=last){hist[p.mode][0].push(last);hist[p.mode][1].length=0;last=n}sync()};
 const apply=o=>{p={...D,...o,seed:p.seed};commit();dirty(1)};
 $('ctl').addEventListener('input',e=>{const t=e.target,k=t.id;if(!(k in D))return;p[k]=t.type=='checkbox'?t.checked:t.type=='range'?+t.value:t.value;if(t.type=='range')$(k+'-o').textContent=t.value+t.dataset.u;dirty(1)});
@@ -467,7 +482,7 @@ $('ctl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 function step(w){const[u,d]=hist[p.mode],a=w=='undo'?u:d,b=w=='undo'?d:u;if(!a.length)return;b.push(last);last=a.pop();p=JSON.parse(last);sync();dirty(1)}
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=='z'){e.preventDefault();step(e.shiftKey?'redo':'undo')}});
 let quiet;const say=t=>{$('msg').textContent=t;clearTimeout(quiet);if(t&&small.matches)quiet=setTimeout(()=>{if(!busy&&$('msg').textContent==t)$('msg').textContent=''},4500)};
-$('undo2').onclick=()=>step('undo');
+$('undo2').onclick=$('undo3').onclick=()=>step('undo');
 /* ---- photos ---- */
 let items=[],cur=null,busy=false;
 const MAXW=matchMedia('(max-width:760px)').matches?2000:3000;
@@ -482,7 +497,7 @@ async function loadSrc(it){ // raster at working size into worker 0
 const own=it=>{let h=it.w*31+it.h;for(const c of it.name)h=Math.imul(h,31)+c.charCodeAt(0)|0;return{...p,seed:p.seed+h|0}};
 /* which kind of plates the workers hold; never paint with settings that need another kind */
 let toned='';const kind=o=>[o.cmode,o.mode,o.style].join();
-async function loadTone(q,it){const t=await ask(pool[0],{op:'tone',p:q});cvs.hist=t.hist;cvs.lv=t.lv;drawCurve();await Promise.all(pool.map(w=>ask(w,{op:'set',t})));const[W,H]=outSize(it),g=q.mode=='grit'&&q.style!='grain'?await ask(pool[0],{op:'dither',W,H,p:q}):null;await Promise.all(pool.map(w=>ask(w,{op:'setG',g})));toned=kind(q)}
+async function loadTone(q,it,lo){const t=await ask(pool[0],{op:'tone',p:q,lo});cvs.hist=t.hist;cvs.lv=t.lv;drawCurve();await Promise.all(pool.map(w=>ask(w,{op:'set',t})));const[W,H]=outSize(it),g=q.mode=='grit'&&q.style!='grain'?await ask(pool[0],{op:'dither',W,H,p:q}):null;await Promise.all(pool.map(w=>ask(w,{op:'setG',g})));toned=kind(q)}
 async function addFiles(fs){let bad=[];fs=[...fs];if(!fs.length)return;say('Reading photos');let first=null;
  for(const f of fs){try{const b=await createImageBitmap(f,{imageOrientation:'from-image'}),c=document.createElement('canvas'),s=Math.max(120/b.width,120/b.height);c.width=c.height=120;c.getContext('2d').drawImage(b,(120-b.width*s)/2,(120-b.height*s)/2,b.width*s,b.height*s);
   const big=document.createElement('canvas'),z=Math.min(1,2000/Math.max(b.width,b.height));big.width=b.width*z;big.height=b.height*z;big.getContext('2d',{willReadFrequently:true}).drawImage(b,0,0,big.width,big.height);
@@ -494,21 +509,45 @@ function pick(it){if(busy)return;cur=it;fit=true;film();dirty(2)}
 /* ---- preview: one job at a time, newest settings win ---- */
 const cv=$('cv'),cx=cv.getContext('2d');let need=0,running=false,fit=true,z=1,ox=0,oy=0,cmp=false,shown=0;
 const dpr=()=>Math.min(devicePixelRatio||1,2);
-function dirty(l){need=Math.max(need,l+1);pump()}
+/* Keeping up with the hand. dirty(0): the view moved, dirty(1): a setting changed, dirty(2): another photo or size.
+   The last print is moved or scaled on the spot, a quick draft follows, and the full print fills in strip by strip once
+   nothing newer is waiting. Fast devices skip the draft. */
+function dirty(l){need=Math.max(need,l+1);if(cur&&l==0&&!busy)frame(cur);pump()}
+const rest=ms=>new Promise(r=>setTimeout(r,ms));
+let idle=[],lastK=0,cost=999,fullTone=true,snap=null,whole=null;const settled=()=>running?new Promise(r=>idle.push(r)):Promise.resolve();
 async function pump(){if(running||busy||!cur)return;running=true;
- while(need&&!busy){const l=need,it=cur;need=0;try{if(l>2)await loadSrc(it);if(l>1)await loadTone(own(it),it);if(it==cur){if(toned==kind(p))await paint(it);else need=Math.max(need,2)}}catch(e){say('Preview failed: '+e.message)}}
+ while(need&&!busy){const l=need,it=cur;need=0;try{const t0=performance.now();
+  if(l>2){if(snap?.it!=it)frame(it);await loadSrc(it)}
+  if(l>1){const q=own(it),lo=cost>160&&(q.mode=='half'||q.style=='grain');await loadTone(q,it,lo);fullTone=!lo}
+  if(it!=cur)continue;if(toned!=kind(p)){need=Math.max(need,2);continue}
+  if(cost>160&&!cmp){await paint(it,true);if(need||busy)continue;if(l<3){await rest(110);if(need||busy)continue}}
+  if(!fullTone&&!cmp){await loadTone(own(it),it);fullTone=true;if(need||busy)continue}
+  const t1=performance.now();if(await paint(it)&&!cmp)cost=Math.max(performance.now()-t1,l>1&&cost<=160?performance.now()-t0:0)}catch(e){say('Preview failed: '+e.message)}}
  running=false;idle.splice(0).forEach(f=>f())}
-let idle=[],lastK=0;const settled=()=>running?new Promise(r=>idle.push(r)):Promise.resolve();
-async function paint(it){const r=$('stage').getBoundingClientRect(),d=dpr(),w=Math.round(r.width*d),h=Math.round(r.height*d);if(w<4||h<4)return;
- const {W,H,K}=dims(it);if(lastK&&K!=lastK&&!fit)z*=lastK/K;lastK=K;if(fit){z=Math.min((w-(small.matches?8:24)*d)/W,(h-(small.matches?8:12)*d)/H);ox=(w-W*z)/2;oy=(h-H*z)/2;}
- z=Math.max(Math.min(20/Math.max(W,H),1),Math.min(z,12));
- const a=Math.max(0,Math.floor(ox)),b=Math.max(0,Math.floor(oy)),e=Math.min(w,Math.ceil(ox+W*z)),f=Math.min(h,Math.ceil(oy+H*z)),vw=e-a,vh=f-b,st=1/z,q=z>=.99?1:z>.75?2:z>.4||p.cmode!='mono'?3:4;
- const Z=z,OX=ox,OY=oy;let tiles=[];
- if(vw>0&&vh>0&&!cmp){const n=pool.length*2,hh=Math.ceil(vh/n);tiles=await Promise.all([...Array(n).keys()].filter(i=>i*hh<vh).map(i=>{const th=Math.min(hh,vh-i*hh);return ask(pool[i%pool.length],{op:'render',x0:(a-OX)*st,y0:(b+i*hh-OY)*st,step:st,w:vw,h:th,q,W,H,p:own(it),K}).then(r=>[r,i*hh,th])}))}
- if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h}cv.style.width=w/d+'px';cv.style.height=h/d+'px';cx.clearRect(0,0,w,h);{const t=2*d;cx.fillStyle='#000';cx.fillRect(OX-t,OY-t,W*Z+t*2.5,H*Z+t*2.5);cx.clearRect(OX,OY,W*Z,H*Z)}
- if(cmp)cx.drawImage(it.big,OX,OY,W*Z,H*Z);else for(const [r,y,th] of tiles)cx.putImageData(new ImageData(r,vw,th),a,b+y);
+/* where the photo sits right now */
+function layout(it){const r=$('stage').getBoundingClientRect(),d=dpr(),w=Math.round(r.width*d),h=Math.round(r.height*d);if(w<4||h<4)return null;
+ const {W,H,K}=dims(it);if(lastK&&K!=lastK&&!fit)z*=lastK/K;lastK=K;if(fit){z=Math.min((w-(small.matches?8:24)*d)/W,(h-(small.matches?8:12)*d)/H);ox=(w-W*z)/2;oy=(h-H*z)/2}
+ z=Math.max(Math.min(20/Math.max(W,H),1),Math.min(z,12));return{it,W,H,K,d,w,h,Z:z,OX:ox,OY:oy}}
+/* paper, its edge, and the last print of this photo moved to where it belongs */
+function frame(it){const g=layout(it);if(!g)return null;const{W,H,K,d,w,h,Z,OX,OY}=g,t=2*d,iw=W*Z,ih=H*Z;
+ if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h}cv.style.width=w/d+'px';cv.style.height=h/d+'px';cx.clearRect(0,0,w,h);
+ cx.fillStyle='#000';cx.fillRect(OX-t,OY-t,iw+t*2.5,ih+t*2.5);cx.clearRect(OX,OY,iw,ih);cx.imageSmoothingEnabled=true;
+ if(cmp||snap?.it!=it)cx.drawImage(it.big,OX,OY,iw,ih);else{cx.save();cx.beginPath();cx.rect(OX,OY,iw,ih);cx.clip();
+  for(const s of whole&&whole!=snap&&whole.it==it&&whole.look==snap.look?[whole,snap]:[snap]){const k=iw/s.iw;cx.imageSmoothingEnabled=k<1;cx.drawImage(s.c,s.sx,s.sy,s.sw,s.sh,OX+(s.sx-s.OX)*k,OY+(s.sy-s.OY)*k,s.sw*k,s.sh*k)}cx.restore()}
  $('fit').setAttribute('aria-pressed',fit);$('full').setAttribute('aria-pressed',Math.abs(z-1)<.001);
- $('info').textContent=`${it.sample?(small.matches?'Add a photo':'Add, drop or paste'):it.name.slice(0,26)}\n${W} × ${H} px, ${Math.round(z*100)}%${(p.mode=='half'?(300/p.lpi)*K*z<9:p.style!='grain'&&p.grain*z<1)?'\nZoom in for true dots':''}`;$('info').style.whiteSpace='pre-line';shown++}
+ $('info').textContent=`${it.sample?(small.matches?'Add a photo':'Add, drop or paste'):it.name.slice(0,26)}\n${W} × ${H} px, ${Math.round(z*100)}%${(p.mode=='half'?(300/p.lpi)*K*z<9:p.style!='grain'&&p.grain*z<1)?'\nZoom in for true dots':''}`;$('info').style.whiteSpace='pre-line';return g}
+async function paint(it,draft){const g=frame(it);if(!g)return false;const{W,H,K,w,h,Z,OX,OY}=g;if(cmp){shown++;return true}
+ const a=Math.max(0,Math.floor(OX)),b=Math.max(0,Math.floor(OY)),vw=Math.min(w,Math.ceil(OX+W*Z))-a,vh=Math.min(h,Math.ceil(OY+H*Z))-b,q=draft?1:Z>=.99?1:Z>.75?2:Z>.4||p.cmode!='mono'?3:4;
+ if(vw<1||vh<1){if(!draft)shown++;return true}
+ const c=draft&&cost>500?2:1,cw=Math.ceil(vw/c),ch=Math.ceil(vh/c),st=c/Z,qp=own(it),look=JSON.stringify(p),n=draft?pool.length*2:pool.length*8,hh=Math.max(4,Math.ceil(ch/n)),jobs=[];
+ for(let y=0;y<ch;y+=hh)jobs.push(y);const page=draft?new OffscreenCanvas(cw,ch):null,px=page?.getContext('2d');let stop=false;
+ await Promise.all(pool.map(async wk=>{while(jobs.length&&!stop){const y=jobs.shift(),th=Math.min(hh,ch-y),R=await ask(wk,{op:'render',x0:(a-OX)/Z,y0:(b-OY)/Z+y*st,step:st,w:cw,h:th,q,W,H,p:qp,K,row:y});
+  if(busy||cur!=it||(draft?z!=Z||ox!=OX||oy!=OY:need))stop=true;if(!stop)(px||cx).putImageData(new ImageData(R,cw,th),page?0:a,page?y:b+y)}}));
+ if(stop)return false;
+ if(page){cx.clearRect(Math.max(a,OX),Math.max(b,OY),Math.min(vw,W*Z),Math.min(vh,H*Z));cx.imageSmoothingEnabled=false;cx.drawImage(page,a,b,cw*c,ch*c);cx.clearRect(a+vw,b,c,vh);cx.clearRect(a,b+vh,vw+c,c)}
+ /* keep it, to move around until the next one is ready */
+ const m=new OffscreenCanvas(w,h);m.getContext('2d').drawImage(cv,0,0);snap={c:m,it,look,OX,OY,iw:W*Z,sx:a,sy:b,sw:vw,sh:vh};if(vw>=W*Z-1&&vh>=H*Z-1)whole=snap;
+ if(!draft)shown++;return true}
 function zoom(k,mx,my){const d=dpr();mx=mx===undefined?cv.width/2:mx*d;my=my===undefined?cv.height/2:my*d;const n=Math.max(.02,Math.min(12,z*k));ox=mx-(mx-ox)*n/z;oy=my-(my-oy)*n/z;z=n;fit=false;dirty(0)}
 const stg=$('stage'),pts=new Map;
 stg.addEventListener('wheel',e=>{e.preventDefault();const r=stg.getBoundingClientRect();zoom(Math.exp(-e.deltaY*(e.deltaMode?.05:.0018)),e.clientX-r.left,e.clientY-r.top)},{passive:false});
@@ -546,7 +585,7 @@ function zip(fs){const parts=[],cd=[];let off=0,cl=0;const le=(...a)=>{const o=[
  return new Blob([...parts,...cd,le([0x06054b50,4],[0,2],[0,2],[fs.length,2],[fs.length,2],[cl,4],[off,4],[0,2])],{type:'application/zip'})}
 async function deliver(name,data){const d=await dl;if(d){try{await d.save({filename:name,data});say('Saved '+name)}catch(e){say(e.code=='declined'?'Not saved. Press save to try again.':e.code=='too_large'?'That file is too big to save here. Choose a smaller print size.':'Saving didn’t work here. Open this page on claude.ai in a browser and try again.')}}
  else if(!self.claude){const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=name;a.click();say('Saved '+name)}else say('Saving isn’t available in this view. Open the page on claude.ai while signed in.')}
-async function exportAll(list){if(busy||!list.length)return;busy=true;await settled();const ui=[...document.querySelectorAll('#tool button,#ctl input,#ctl button,#out button,#out select,#add')].filter(e=>!e.disabled);ui.forEach(e=>e.disabled=true);$('prog').hidden=false;const bar=$('prog').firstChild,made=[],used={};
+async function exportAll(list){if(busy||!list.length)return;busy=true;await settled();const ui=[...document.querySelectorAll('#tool button,#ctl input,#ctl button,#out button,#out select,#add,#undo3')].filter(e=>!e.disabled);ui.forEach(e=>e.disabled=true);$('prog').hidden=false;const bar=$('prog').firstChild,made=[],used={};
  try{for(const [i,it] of list.entries()){say(list.length>1?`Printing ${i+1} of ${list.length}`:'Printing');await loadSrc(it);await loadTone(own(it),it);const f=await png(it,t=>bar.style.width=(i+t)/list.length*100+'%');let n=it.name.replace(/[^\p{L}\p{N} ._-]/gu,'')||'photo';used[n]=(used[n]||0)+1;if(used[n]>1)n+='-'+used[n];made.push({...f,name:n+(isBW(p)?'-misprint-bw.png':'-misprint-color.png')})}
   if(made.length==1)await deliver(made[0].name,made[0].blob);else if(made.reduce((a,f)=>a+f.size,0)>4e9)say('Those files add up to more than a ZIP can hold. Choose a smaller print size.');else await deliver('misprint-prints.zip',zip(made))}
  catch(e){say('Printing stopped: '+e.message+'. A smaller print size needs less memory.')}
