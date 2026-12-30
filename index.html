@@ -262,17 +262,22 @@ function kernel(){
  const hex=c=>[1,3,5].map(i=>parseInt(c.substr(i,2),16)),ss01=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
  function render({x0,y0,step,w,h,q,W,H,p,K,row=0}){ // K: extra pixels per dot in halftones
   seedTo(p.seed);const rnd=p.rnd/100,out=new Uint8ClampedArray(w*h*4),sx=T.w/W,sy=T.h/H,k=3.4/p.grain,half=p.mode==='half',spread=p.grit/100;
-  const shadow=half?0:p.shadow/100,wear=half?0:p.wear/100,st=p.streak/100,I1=hex(p.ink),I2=hex(p.ink2),P=hex(p.paper),two=p.two&&!half&&p.cmode==='mono',cov=(p.cover-50)/100;
-  const dark=(X,Y)=>shade(X,Y,sx,sy,st,K,rnd);
+  const oi=p.cmode==='mono'?p.over/100:0,shadow=half?0:p.shadow/100*(1-.75*oi),wear=half?0:p.wear/100,st=p.streak/100,I1=hex(p.ink),I2=hex(p.ink2),P=hex(p.paper),two=p.two&&!half&&p.cmode==='mono',cov=(p.cover-50)/100;
+  /* Overinked: too much ink on the plate. It swells most where the press floods, clogs the small gaps,
+     and lies unevenly: dark pools here, a thin starved film there. */
+  const flood=(x,y)=>{const f=(patch(x*.6+2200,y*.6+640)-.4)*3;return f<0?0:f>1?1:f};
+  const film=(X,Y)=>{X/=K;Y/=K;const v=(patch(X*.5+4000,Y*.5+300)-.5)*2.6+(nz(X*.1+77,Y*.1+590)-.5)*.8+(nz(X*.42+610,Y*.42+18)-.5)*.6+.22;return v>1?1:v<-1?-1:v};
+  const lay=v=>I1.map((c,i)=>v>0?c*(1-.6*v*oi):c+(P[i]-c)*-v*.36*oi);
+  const dark=(X,Y)=>{let d=shade(X,Y,sx,sy,st,K,rnd);if(oi&&d>.03)d+=oi*Math.min(1,(d-.03)*4)*(.13+.45*flood(X/K,Y/K));return d};
   /* Circles only. Each dot reads one tone and is drawn whole; no photo edge or grid cell ever cuts it.
      Lights: ink circles, area = tone, touching and merging as circles as they grow.
      Darks: where a dot and all its neighbours pass half, the ink closes up and whole paper circles sit in it.
      The solid's border always runs along circles, never along the grid. */
   const lo=p.tint/100,curve=d=>lo+(d<0?0:d>1?1:d)*(1-2*lo);
   /* Ink character: wobbling edges, dot-to-dot size drift, and ink bridging between dots that nearly touch. */
-  const nat=p.nat/100,vary=(i,j)=>{let h=Math.imul(i*374761393^j*668265263^SD*2147483629,1274126177);h^=h>>>15;const a=(h>>>8&1023)/1023,b=(h>>>18&1023)/1023;
+  const nat=Math.max(p.nat/100,.55*oi),vary=(i,j)=>{let h=Math.imul(i*374761393^j*668265263^SD*2147483629,1274126177);h^=h>>>15;const a=(h>>>8&1023)/1023,b=(h>>>18&1023)/1023;
    return(1+(a-.5)*(.5*nat+.75*rnd))*(b<.035*rnd?.3:b>1-.05*rnd?1.35:1)};
-  const screen=deg=>{const g0=1.1/((300/p.lpi)*K),w0=.7*rnd,g1=9/((300/p.lpi)*K),g2=30/((300/p.lpi)*K),w1=.2*nat*(1-.3*nat),w2=.075*nat*(1-.6*nat),neck=.16*nat+.14*dirt;const a=deg*Math.PI/180,c=Math.cos(a),s=Math.sin(a),P=(300/p.lpi)*K,o=P*.2,tm=new Map,cm=new Map,rm=new Map;
+  const screen=deg=>{const g0=1.1/((300/p.lpi)*K),w0=.7*rnd,g1=9/((300/p.lpi)*K),g2=30/((300/p.lpi)*K),w1=.2*nat*(1-.3*nat),w2=.075*nat*(1-.6*nat),neck=.16*nat+.14*dirt+.14*oi;const a=deg*Math.PI/180,c=Math.cos(a),s=Math.sin(a),P=(300/p.lpi)*K,o=P*.2,tm=new Map,cm=new Map,rm=new Map;
    const key=(i,j)=>(i+40000)*100000+j+40000;
    const at=(i,j)=>{const k=key(i,j);let v=tm.get(k);if(v===undefined){const X=(i*c-j*s)*P/2,Y=(i*s+j*c)*P/2;
      v=curve((dark(X,Y)*2+dark(X-o,Y)+dark(X+o,Y)+dark(X,Y-o)+dark(X,Y+o))/6);if(dirt){const g=press(X/K,Y/K);v+=dirt*(g>0?g*.85*Math.min(1,v*5):g*.75*v);v=v<0?0:v>1?1:v}tm.set(k,v)}return v};
@@ -303,13 +308,14 @@ function kernel(){
   /* every overlap of inks, multiplied like wet ink on paper */
   const IN=(mono?[]:full?[p.ic,p.im,p.iy,p.ik]:[p.ib,p.ia]).map(hex),MX=[...Array(1<<IN.length)].map((_,b)=>[0,1,2].map(c=>IN.reduce((v,I,i)=>b>>i&1?v*I[c]/255:v,p.clear?255:P[c])));
   const aa=q>1||step>1?.02:.09;
-  for(let y=0;y<h;y++)for(let x=0;x<w;x++){let k1=0,k2=0,z=0,cr=0,cg=0,cb=0,nk=0;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){let k1=0,k2=0,z=0,kf=0,kn=0,cr=0,cg=0,cb=0,nk=0;
    for(let t=0;t<q*q;t++){let X=x+.5,Y=y+.5;
     if(q>1){const j=Math.imul(x*73856093^(y+row)*19349663^t*83492791,0x5bd1e995);X=x+(t%q+(j>>>8&255)/256)/q;Y=y+((t/q|0)+(j>>>18&255)/256)/q}
     X=x0+X*step;Y=y0+Y*step;if(X<0||Y<0||X>=W||Y>=H)continue;z++;
     const X0=X,Y0=Y;let bits=0;for(let i=0;i<np;i++){if(!on[i])continue;pl=i;SU=seeds[i][0];SV=seeds[i][1];SD=seeds[i][2];X=X0-sl[i][0];Y=Y0-sl[i][1];if(X<0||Y<0||X>=W||Y>=H)continue;
     let a,d=0;
     if(half){a=dots[i](X,Y);if(dirt)a=spoil(a,X,Y)}else if(G){d=dark(X,Y);a=G.bs[i][(Y/G.c|0)*G.w+(X/G.c|0)]}else{d=dark(X,Y);const c=.42*rnd,n=(nz(X*k,Y*k)-.5)*(1-c*.5)+(c?(nz(X*k*.36+260,Y*k*.36+590)-.5)*c:0);a=ss01((d-.5-n*spread)/aa+.5)}
+    if(oi&&a<.5){if(!half&&d>.3&&nz(X*k*.3+70,Y*k*.3+310)<oi*(d-.3)*(.4+flood(X,Y)))a=1;else if(nz(X/K*.07+350,Y/K*.07+720)>1-oi*.005)a=1} // clogged gaps, and the odd blot
     if(shadow&&a>.5){const l=1-d<0?0:1-d;if(nz(X*k*1.15+150,Y*k*1.15+470)>1-(.045+l*.35)*shadow)a=0} // random pinholes, never a grid
     let a2=0;
     if(two){const X2=X-p.shift,Y2=Y-p.shift*.6,e=((1-tone(X2*sx-.5,Y2*sy-.5))*1.12-.09)*(1+cov*5),m=nz(X2*k+500,Y2*k+210);a2=ss01((e-.5-(m-.5)*spread)/aa+.5)}
@@ -317,11 +323,11 @@ function kernel(){
      if(big>1-wr*.012||fl>1-wr*.05){a=0;if(fl>1-wr*.025)a2=0}
      if(nz(X*k*.4+820,Y*k*.4+130)>1-wr*.0045)a=1;
     }
-    if(mono){k1+=a;k2+=a2}else if(a>.5)bits|=1<<i}
+    if(mono){k1+=a;k2+=a2;if(oi&&a>.5){kf+=film(X,Y);kn++}}else if(a>.5)bits|=1<<i}
     if(!mono&&(bits||!p.clear)){const v=MX[bits];cr+=v[0];cg+=v[1];cb+=v[2];nk++}}
-   if(z*2<q*q)continue;const o=(y*w+x)*4;if(!mono){if(nk){out[o]=cr/nk;out[o+1]=cg/nk;out[o+2]=cb/nk;out[o+3]=255*nk/z}continue}if(q>1){const a=k1/z,b=k2/z,al=p.clear?a+b-a*b:1;if(al<.004)continue;for(let c=0;c<3;c++){const ov=I1[c]*(1-b+b*I2[c]/255);out[o+c]=p.clear?(ov*a+I2[c]*b*(1-a))/al:(P[c]*(1-b)+I2[c]*b)*(1-a)+ov*a}out[o+3]=255*al;continue}
+   if(z*2<q*q)continue;const o=(y*w+x)*4;if(!mono){if(nk){out[o]=cr/nk;out[o+1]=cg/nk;out[o+2]=cb/nk;out[o+3]=255*nk/z}continue}const I=kn?lay(kf/kn):I1;if(q>1){const a=k1/z,b=k2/z,al=p.clear?a+b-a*b:1;if(al<.004)continue;for(let c=0;c<3;c++){const ov=I[c]*(1-b+b*I2[c]/255);out[o+c]=p.clear?(ov*a+I2[c]*b*(1-a))/al:(P[c]*(1-b)+I2[c]*b)*(1-a)+ov*a}out[o+3]=255*al;continue}
    const A=k1*2>z,B=k2*2>z;if(p.clear&&!A&&!B)continue;
-   for(let c=0;c<3;c++)out[o+c]=A?(B?I1[c]*I2[c]/255:I1[c]):B?I2[c]:P[c];out[o+3]=255}
+   for(let c=0;c<3;c++)out[o+c]=A?(B?I[c]*I2[c]/255:I[c]):B?I2[c]:P[c];out[o+3]=255}
   pl=0;return out}
  return{src(m){src=m;key=null},makeTone,set(t){T=t},setG(g){G=g},dither,render}
 }
@@ -415,16 +421,16 @@ const pool=[...Array(Math.max(2,Math.min(8,(navigator.hardwareConcurrency||4)-1)
 pool.forEach(w=>w.onmessage=e=>{const f=wait.get(e.data.id);wait.delete(e.data.id);e.data.err?f[1](Error(e.data.err)):f[0](e.data.r)});
 const ask=(w,m,t=[])=>new Promise((a,b)=>{m.id=++seq;wait.set(m.id,[a,b]);w.postMessage(m,t)});
 /* ---- settings ---- */
-const D={hold:70,mid:0,bright:0,contrast:38,detail:55,local:45,mix:'all',invert:false,curve:[[0,0],[255,255]],rnd:50,seed:0,dirt:20,grit:90,grain:3,mode:'grit',style:'grain',lpi:17,angle:26.6,tint:0,nat:0,dots:'black',smooth:'2',shadow:70,wear:40,streak:30,ink:'#000000',paper:'#ffffff',clear:false,two:false,ink2:'#1cbdff',cover:62,shift:10,cmode:'full',ic:'#00a5e3',im:'#ec1c8d',iy:'#ffe600',ik:'#111111',ia:'#ff4c38',ib:'#0070b8',on:'1111',sat:65,bk:75,slip:4};
+const D={over:0,hold:70,mid:0,bright:0,contrast:38,detail:55,local:45,mix:'all',invert:false,curve:[[0,0],[255,255]],rnd:50,seed:0,dirt:20,grit:90,grain:3,mode:'grit',style:'grain',lpi:17,angle:26.6,tint:0,nat:0,dots:'black',smooth:'2',shadow:70,wear:40,streak:30,ink:'#000000',paper:'#ffffff',clear:false,two:false,ink2:'#1cbdff',cover:62,shift:10,cmode:'full',ic:'#00a5e3',im:'#ec1c8d',iy:'#ffe600',ik:'#111111',ia:'#ff4c38',ib:'#0070b8',on:'1111',sat:65,bk:75,slip:4};
 /* choices of ink and paper survive a change of look */
-const CK=['cmode','ic','im','iy','ik','ia','ib','ink','paper','clear','on','sat','bk'],inks=()=>Object.fromEntries(CK.map(k=>[k,p[k]]));
+const CK=['cmode','ic','im','iy','ik','ia','ib','ink','paper','clear','on','sat','bk','over'],inks=()=>Object.fromEntries(CK.map(k=>[k,p[k]]));
 const SETS=[['full','Process',['#00a5e3','#ec1c8d','#ffe600','#111111']],['full','Riso',['#0078bf','#ff48b0','#ffe800','#2b2b33']],['full','Faded',['#3f93a8','#cf6a72','#e8c65a','#4a4038']],['full','Wrong inks',['#ff5a36','#00a98f','#ff9ed0','#2a2f8f']],
  ['two','Red and blue',['#ff4c38','#0070b8']],['two','Pink and teal',['#ff48b0','#00838a']],['two','Orange, violet',['#ff7a1a','#5a3ea6']],['two','Gold and green',['#f2b400','#00704a']],
  ['mono','Black',['#000000']],['mono','Blue',['#0050c8']],['mono','Red',['#e0261c']],['mono','Green',['#00704a']]],SK={full:['ic','im','iy','ik'],two:['ia','ib'],mono:['ink']};
 const BW={mode:'half',wear:0,streak:0,contrast:12,detail:60,local:30,rnd:0,dirt:0,nat:0,tint:0};
 const DI={grain:2,grit:100,contrast:18,detail:65,shadow:25,wear:15,streak:12};
 const LOOKS={'Toner grit':{},'Fine toner':{grain:2},'Hard cut':{hold:0,grit:26,contrast:62,detail:70,shadow:35,wear:55},'Diffusion dither':{...DI,style:'diffusion'},'Coarse dither':{...DI,style:'diffusion',grain:3},'Atkinson dither':{...DI,style:'atkinson',contrast:22},'Fine halftone':{...BW,lpi:25},'Medium halftone':{...BW,lpi:17},'Coarse halftone':{...BW,lpi:10},'Dirty halftone':{...BW,lpi:17,dirt:75,rnd:70,nat:45},'Off register':{grain:2,slip:26},'Comic dots':{...BW,lpi:8,contrast:30,slip:0},'Slipped halftone':{...BW,lpi:15,slip:24}};
-const UI=[['h','Color'],['s','cmode','Color mode',{full:'Full color',two:'Two inks',mono:'One ink'}],['w','sets'],['w','rand','','cmode=two'],['w','plates','','cmode=full'],['r','slip','Plates out of register',0,60,1,' px','!cmode=mono'],['r','sat','Color strength',0,100,1,'','!cmode=mono'],['r','bk','Black plate',0,100,1,'','cmode=full'],
+const UI=[['h','Color'],['s','cmode','Color mode',{full:'Full color',two:'Two inks',mono:'One ink'}],['w','sets'],['w','rand','','cmode=two'],['r','over','Overinked',0,100,1,'','cmode=mono'],['w','plates','','cmode=full'],['r','slip','Plates out of register',0,60,1,' px','!cmode=mono'],['r','sat','Color strength',0,100,1,'','!cmode=mono'],['r','bk','Black plate',0,100,1,'','cmode=full'],
 ['k','ic','Cyan plate ink','cmode=full'],['k','im','Magenta plate ink','cmode=full'],['k','iy','Yellow plate ink','cmode=full'],['k','ik','Black plate ink','cmode=full'],['k','ia','Warm ink','cmode=two'],['k','ib','Cool ink','cmode=two'],['k','ink','Ink','cmode=mono'],['k','paper','Paper'],['c','clear','Transparent paper'],
 ['c','two','Second ink underneath',,,,,'mode=grit&cmode=mono&two'],['k','ink2','Second ink','mode=grit&two&cmode=mono'],['r','cover','Second ink coverage',10,100,1,'','mode=grit&two&cmode=mono'],['r','shift','Misprint shift',-60,60,1,' px','mode=grit&two&cmode=mono'],['h','Chance'],['r','dirt','Clean to dirty',0,100,1,'','mode=half'],['r','rnd','Randomness',0,100,1,''],['h','Dots',,,,,,'mode=half'],['r','lpi','Frequency',4,60,.5,' lpi','mode=half'],['r','angle','Angle',0,90,.1,'°','mode=half'],['s','dots','Circles',{black:'Ink only',both:'Ink and paper'},,,,'mode=half'],['r','nat','Natural ink',0,100,1,'','mode=half'],['r','tint','Dots in lights and darks',0,30,1,'%','mode=half'],['s','smooth','Dot smoothness',{1:'Standard',2:'Smooth',4:'Extra smooth'},,,,'mode=half'],['h','Tone'],['v','curve'],['r','bright','Brightness',-100,100,1,''],['r','contrast','Contrast',0,100,1,''],['r','mid','Midtones',0,100,1,''],['r','hold','Highlight detail',0,100,1,''],['r','detail','Crisp detail',0,100,1,''],['r','local','Even out lighting',0,100,1,''],['s','mix','Color filter',{all:'Natural',red:'Red',green:'Green',blue:'Blue'},,,,'cmode=mono'],['c','invert','Negative'],
 ['h','Texture',,,,,,'mode=grit'],['s','style','Dither',{grain:'Toner',diffusion:'Diffusion',atkinson:'Atkinson'},,,,'mode=grit'],['r','grit','Amount',0,100,1,'','mode=grit'],['r','grain','Grain size',1.5,10,.1,' px','mode=grit'],
