@@ -262,12 +262,13 @@ function kernel(){
  const hex=c=>[1,3,5].map(i=>parseInt(c.substr(i,2),16)),ss01=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
  function render({x0,y0,step,w,h,q,W,H,p,K,row=0}){ // K: extra pixels per dot in halftones
   seedTo(p.seed);const rnd=p.rnd/100,out=new Uint8ClampedArray(w*h*4),sx=T.w/W,sy=T.h/H,k=3.4/p.grain,half=p.mode==='half',spread=p.grit/100;
-  const oi=p.cmode==='mono'?p.over/100:0,shadow=half?0:p.shadow/100*(1-.75*oi),wear=half?0:p.wear/100,st=p.streak/100,I1=hex(p.ink),I2=hex(p.ink2),P=hex(p.paper),two=p.two&&!half&&p.cmode==='mono',cov=(p.cover-50)/100;
+  const oi=p.cmode==='mono'?p.over/100:0,fill=Math.max(0,1-1.5*oi),shadow=half?0:p.shadow/100*fill,wear=half?0:p.wear/100,st=p.streak/100,I1=hex(p.ink),I2=hex(p.ink2),P=hex(p.paper),two=p.two&&!half&&p.cmode==='mono',cov=(p.cover-50)/100;
   /* Overinked: too much ink on the plate. It swells most where the press floods, clogs the small gaps,
      and lies unevenly: dark pools here, a thin starved film there. */
   const flood=(x,y)=>{const f=(patch(x*.6+2200,y*.6+640)-.4)*3;return f<0?0:f>1?1:f};
   const film=(X,Y)=>{X/=K;Y/=K;const v=(patch(X*.5+4000,Y*.5+300)-.5)*2.6+(nz(X*.1+77,Y*.1+590)-.5)*.8+(nz(X*.42+610,Y*.42+18)-.5)*.6+.22;return v>1?1:v<-1?-1:v};
-  const lay=v=>(v=v>1?1:v,I1.map((c,i)=>v>0?c*(1-.6*v*oi):c+(P[i]-c)*-v*.36*oi));
+  const flat=Math.max(...I1)<64; // black ink stays one solid black: no pools, no gray
+  const lay=v=>flat?I1:(v=v>1?1:v,I1.map((c,i)=>v>0?c*(1-.6*v*oi):c+(P[i]-c)*-v*.36*oi));
   /* Bloat: solid ink creeps past its own edge by an uneven distance, so strokes fatten, corners round and small openings close. */
   const raw=(X,Y)=>(1-tone(X*sx-.5,Y*sy-.5))*1.12-.09,RING=[...Array(12)].map((_,i)=>[Math.cos(i*Math.PI/6+.2),Math.sin(i*Math.PI/6+.2)]),reach=Math.max(W,H)*(half?.0014:.003)*oi;let grew=0;
   const bloat=(X,Y,d0,fl)=>{const R=reach*(.45+.75*fl)*(.6+.8*nz(X/K*.035+91,Y/K*.035+433));let m=d0,near=0;
@@ -325,7 +326,7 @@ function kernel(){
     let a2=0;
     if(two){const X2=X-p.shift,Y2=Y-p.shift*.6,e=((1-tone(X2*sx-.5,Y2*sy-.5))*1.12-.09)*(1+cov*5),m=nz(X2*k+500,Y2*k+210);a2=ss01((e-.5-(m-.5)*spread)/aa+.5)}
     if(wear){const g=1+(Math.pow(patch(X*1.7+900,Y*1.7+5000)*2,3)-1)*rnd,wr=wear*Math.max(0,Math.min(5,g)),big=nz(X*k*.33+311,Y*k*.33+77),fl=nz(X*k*.85+640,Y*k*.7+900);
-     if(big>1-wr*.012||fl>1-wr*.05){a=0;if(fl>1-wr*.025)a2=0}
+     if(big>1-wr*.012*fill||fl>1-wr*.05*fill){a=0;if(fl>1-wr*.025*fill)a2=0}
      if(nz(X*k*.4+820,Y*k*.4+130)>1-wr*.0045)a=1;
     }
     if(mono){k1+=a;k2+=a2;if(oi&&a>.5){kf+=film(X,Y)+(!half&&grew>.3?.6:0);kn++}}else if(a>.5)bits|=1<<i}
