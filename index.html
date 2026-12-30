@@ -263,12 +263,8 @@ function kernel(){
  function render({x0,y0,step,w,h,q,W,H,p,K,row=0}){ // K: extra pixels per dot in halftones
   seedTo(p.seed);const rnd=p.rnd/100,out=new Uint8ClampedArray(w*h*4),sx=T.w/W,sy=T.h/H,k=3.4/p.grain,half=p.mode==='half',spread=p.grit/100;
   const oi=p.cmode==='mono'?p.over/100:0,fill=Math.max(0,1-1.5*oi),shadow=half?0:p.shadow/100*fill,wear=half?0:p.wear/100,st=p.streak/100,I1=hex(p.ink),I2=hex(p.ink2),P=hex(p.paper),two=p.two&&!half&&p.cmode==='mono',cov=(p.cover-50)/100;
-  /* Overinked: too much ink on the plate. It swells most where the press floods, clogs the small gaps,
-     and lies unevenly: dark pools here, a thin starved film there. */
+  /* Overinked: too much ink on the plate. It swells most where the press floods, clogs the small gaps. The ink itself stays one flat colour. */
   const flood=(x,y)=>{const f=(patch(x*.6+2200,y*.6+640)-.4)*3;return f<0?0:f>1?1:f};
-  const film=(X,Y)=>{X/=K;Y/=K;const v=(patch(X*.5+4000,Y*.5+300)-.5)*2.6+(nz(X*.1+77,Y*.1+590)-.5)*.8+(nz(X*.42+610,Y*.42+18)-.5)*.6+.22;return v>1?1:v<-1?-1:v};
-  const flat=Math.max(...I1)<64; // black ink stays one solid black: no pools, no gray
-  const lay=v=>flat?I1:(v=v>1?1:v,I1.map((c,i)=>v>0?c*(1-.6*v*oi):c+(P[i]-c)*-v*.36*oi));
   /* Bloat: solid ink creeps past its own edge by an uneven distance, so strokes fatten, corners round and small openings close. */
   const raw=(X,Y)=>(1-tone(X*sx-.5,Y*sy-.5))*1.12-.09,RING=[...Array(12)].map((_,i)=>[Math.cos(i*Math.PI/6+.2),Math.sin(i*Math.PI/6+.2)]),reach=Math.max(W,H)*(half?.0014:.003)*oi;let grew=0;
   const bloat=(X,Y,d0,fl)=>{const R=reach*(.45+.75*fl)*(.6+.8*nz(X/K*.035+91,Y/K*.035+433));let m=d0,near=0;
@@ -314,7 +310,7 @@ function kernel(){
   /* every overlap of inks, multiplied like wet ink on paper */
   const IN=(mono?[]:full?[p.ic,p.im,p.iy,p.ik]:[p.ib,p.ia]).map(hex),MX=[...Array(1<<IN.length)].map((_,b)=>[0,1,2].map(c=>IN.reduce((v,I,i)=>b>>i&1?v*I[c]/255:v,p.clear?255:P[c])));
   const aa=q>1||step>1?.02:.09;
-  for(let y=0;y<h;y++)for(let x=0;x<w;x++){let k1=0,k2=0,z=0,kf=0,kn=0,cr=0,cg=0,cb=0,nk=0;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){let k1=0,k2=0,z=0,cr=0,cg=0,cb=0,nk=0;
    for(let t=0;t<q*q;t++){let X=x+.5,Y=y+.5;
     if(q>1){const j=Math.imul(x*73856093^(y+row)*19349663^t*83492791,0x5bd1e995);X=x+(t%q+(j>>>8&255)/256)/q;Y=y+((t/q|0)+(j>>>18&255)/256)/q}
     X=x0+X*step;Y=y0+Y*step;if(X<0||Y<0||X>=W||Y>=H)continue;z++;
@@ -329,11 +325,11 @@ function kernel(){
      if(big>1-wr*.012*fill||fl>1-wr*.05*fill){a=0;if(fl>1-wr*.025*fill)a2=0}
      if(nz(X*k*.4+820,Y*k*.4+130)>1-wr*.0045)a=1;
     }
-    if(mono){k1+=a;k2+=a2;if(oi&&a>.5){kf+=film(X,Y)+(!half&&grew>.3?.6:0);kn++}}else if(a>.5)bits|=1<<i}
+    if(mono){k1+=a;k2+=a2;}else if(a>.5)bits|=1<<i}
     if(!mono&&(bits||!p.clear)){const v=MX[bits];cr+=v[0];cg+=v[1];cb+=v[2];nk++}}
-   if(z*2<q*q)continue;const o=(y*w+x)*4;if(!mono){if(nk){out[o]=cr/nk;out[o+1]=cg/nk;out[o+2]=cb/nk;out[o+3]=255*nk/z}continue}const I=kn?lay(kf/kn):I1;if(q>1){const a=k1/z,b=k2/z,al=p.clear?a+b-a*b:1;if(al<.004)continue;for(let c=0;c<3;c++){const ov=I[c]*(1-b+b*I2[c]/255);out[o+c]=p.clear?(ov*a+I2[c]*b*(1-a))/al:(P[c]*(1-b)+I2[c]*b)*(1-a)+ov*a}out[o+3]=255*al;continue}
+   if(z*2<q*q)continue;const o=(y*w+x)*4;if(!mono){if(nk){out[o]=cr/nk;out[o+1]=cg/nk;out[o+2]=cb/nk;out[o+3]=255*nk/z}continue}if(q>1){const a=k1/z,b=k2/z,al=p.clear?a+b-a*b:1;if(al<.004)continue;for(let c=0;c<3;c++){const ov=I1[c]*(1-b+b*I2[c]/255);out[o+c]=p.clear?(ov*a+I2[c]*b*(1-a))/al:(P[c]*(1-b)+I2[c]*b)*(1-a)+ov*a}out[o+3]=255*al;continue}
    const A=k1*2>z,B=k2*2>z;if(p.clear&&!A&&!B)continue;
-   for(let c=0;c<3;c++)out[o+c]=A?(B?I[c]*I2[c]/255:I[c]):B?I2[c]:P[c];out[o+3]=255}
+   for(let c=0;c<3;c++)out[o+c]=A?(B?I1[c]*I2[c]/255:I1[c]):B?I2[c]:P[c];out[o+3]=255}
   pl=0;return out}
  return{src(m){src=m;key=null},makeTone,set(t){T=t},setG(g){G=g},dither,render}
 }
